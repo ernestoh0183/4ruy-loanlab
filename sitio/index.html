@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YQnPs2GtlVwIR/mkIQbW5qyS5WkqpLA+BSlfWDbp17w=' 'sha256-3zpSLNC+HENiFVpSyXbW0AHu2xLoCB79KxBAq/8/TAU='; style-src 'sha256-yTIopFs6bohZgnY74FoDPkoefxoztBroxZvHRyUFneM='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YQnPs2GtlVwIR/mkIQbW5qyS5WkqpLA+BSlfWDbp17w=' 'sha256-3Oqepnnsxk0cNxd9bB9X9p2hiD/WKxCnqt5a6c2Qmsk='; style-src 'sha256-yTIopFs6bohZgnY74FoDPkoefxoztBroxZvHRyUFneM='; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora de préstamo | 4Ruy.com</title>
 <meta name="description" content="Mira cuánto pagas de intereses en tu carro o préstamo y qué pasa si abonas extra o refinancias.">
@@ -324,7 +324,7 @@ footer { margin-top: 22px; font-size: 14px; color: var(--suave); max-width: 88ch
       </div>
       <div class="cinta-der">
         <a class="cinta-link" href="/">4Ruy.com ↗</a>
-        <a class="cinta-link" id="linkLabs" href="/es/4ruy-labs/">4Ruy Labs ↗</a>
+        <a class="cinta-link" href="https://rodrigo.us/" target="_blank" rel="noopener noreferrer">rodrigo.us ↗</a>
         <div class="selector desliza" role="group" aria-label="Idioma / Language">
           <button type="button" id="es" lang="es" aria-label="Español">ES</button><button type="button" id="en" lang="en" aria-label="English">EN</button>
         </div>
@@ -1225,7 +1225,7 @@ if (typeof module !== "undefined") module.exports = Motor;
   const ojo = new IntersectionObserver((l) => { l.forEach((e) => { seVe[e.target.id] = e.isIntersecting; }); if (base) mini(); }, { rootMargin: "-70px 0px -40px", threshold: .3 });
   ["cajaResultado", "cajaRefi"].forEach((id) => ojo.observe($(id)));
   function todo() {
-    t = T[S.idioma]; document.documentElement.lang = S.idioma; document.title = t.titulo + " | 4Ruy.com"; $("linkLabs").href = S.idioma === "en" ? "/labs/" : "/es/4ruy-labs/";
+    t = T[S.idioma]; document.documentElement.lang = S.idioma; document.title = t.titulo + " | 4Ruy.com";
     const loc = S.idioma === "es" ? "es-US" : "en-US";
     fMes = new Intl.DateTimeFormat(loc, { timeZone: "UTC", month: "short", year: "numeric" }); fDia = new Intl.DateTimeFormat(loc, { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
     document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t[e.dataset.t]; });
