@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YQnPs2GtlVwIR/mkIQbW5qyS5WkqpLA+BSlfWDbp17w=' 'sha256-3zpSLNC+HENiFVpSyXbW0AHu2xLoCB79KxBAq/8/TAU='; style-src 'sha256-yTIopFs6bohZgnY74FoDPkoefxoztBroxZvHRyUFneM='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de préstamo | 4Ruy.com</title>
+<meta name="description" content="Mira cuánto pagas de intereses en tu carro o préstamo y qué pasa si abonas extra o refinancias.">
+<meta property="og:title" content="Calculadora de préstamo | 4Ruy.com">
+<meta property="og:description" content="Mira cuánto pagas de intereses y qué pasa si abonas extra o refinancias.">
+<meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0b0f19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f19'/%3E%3Cpolygon points='17,6 22.5,6 18,11.5 12.5,11.5' fill='%230052ff'/%3E%3Cpolygon points='11.8,12.7 17.2,12.7 13,17.8 7.6,17.8' fill='%2300b4d8'/%3E%3Cpath d='M6.5 19h12.2v-6.3h4.5V19H26v3.8h-2.8V26h-4.5v-3.2H6.5z' fill='%230052ff'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --tinta: #0f172a; --suave: #475569; --marca: #0052ff; --marca-2: #0f172a; --cian: #00b4d8; --claro: #eff6ff;
+  --linea: #dbe4f0; --campo: #8795a6; --papel: #fff; --mal: #b42318;
+  --capital: #0052ff; --interes: #00b4d8; --base: #64748b;
+  --letra: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --titulo: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding: 84px 0 76px; interpolate-size: allow-keywords; }
+body { margin: 0; font: 16px/1.5 var(--letra); color: var(--tinta); background: #eef3f9; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(60vw 60vh at 0 0, #dbeafe, transparent), radial-gradient(50vw 60vh at 100% 0, #e0f2fe, transparent), radial-gradient(60vw 60vh at 100% 100%, #dbeafe, transparent), radial-gradient(50vw 60vh at 0 100%, #e2e8f0, transparent), #f8fafc; }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--titulo); line-height: 1.2; text-wrap: balance; }
+p { text-wrap: pretty; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:active { scale: .97; }
+:focus-visible { outline: 3px solid #0052ff; outline-offset: 2px; }
+[hidden] { display: none !important; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.hoja { max-width: 1200px; margin: 0 auto; padding: 18px 20px 84px; }
+header { margin-bottom: 16px; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--linea); box-shadow: 0 2px 6px rgba(15, 23, 42, .05), 0 10px 26px rgba(15, 23, 42, .07); }
+.cinta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 20px; background-color: #020617; background-image: linear-gradient(90deg, #020617 0%, #0b132b 65%, #0f1d3d 100%); border-bottom: 2px solid var(--cian); color: #e2e8f0; }
+.cinta-izq { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
+.cinta-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 6px; background: var(--marca); color: #fff; font: 700 13px/1.2 var(--titulo); letter-spacing: .04em; }
+.cinta-punto { width: 6px; height: 6px; border-radius: 50%; background: var(--cian); flex: none; }
+.cinta-txt { font-size: 13.5px; font-weight: 500; color: #cbd5e1; }
+.cinta-der { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.cinta-link { color: #e2e8f0; text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 4px 2px; border-radius: 6px; transition: color .15s; }
+.cinta-link:hover { color: var(--cian); }
+.cinta :focus-visible { outline: 3px solid var(--cian); outline-offset: 2px; }
+header .selector { background: #1e293b; border: 1px solid #334155; }
+header .selector::before { background: var(--marca); box-shadow: 0 2px 8px rgba(0, 82, 255, .45); }
+header .selector button { color: #cbd5e1; }
+header .selector button:hover { color: #fff; }
+header .selector button[aria-pressed="true"] { color: #fff; }
+.cab-principal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 18px 24px; background: #fff; }
+.marca-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; min-width: 0; }
+.marca-logo { flex: none; display: block; width: 88px; height: 44px; background: url("data:image/webp;base64,UklGRkgNAABXRUJQVlA4WAoAAAAQAAAAjwAARwAAQUxQSHwIAAABP8egbSRH5y38QV/9RxAROfwQHsIatgwIM5zb75FCCEsRDuGH8BiA2LaRJMlS1e7eXfXlH3D3zL0BRPR/AvLfQhL27ysgzoHvquJR0VN/F9TmAjSQBOAASYDAJix1Rl0LOkltRWVmRl1Q1Z5X3k9JoLwEqFyY9+7Uzj4adbo7N9SuqooHYKl2w9uN1ImjegpEaWqLerXWzHJG09ANFHOoGzCfgSTcHPN+65ivv2cm+4/kl1z+DtjCts2YJOl5v4isaoxt27Zt2+batm3btm3b3q1Rjo2qyj/iO/gjonJrq+doDyJiAvi/7SGEMCeLIQTQXNx9mSDmtUUtdBJ7ToyQpCyfXIpAbL7tKEkeBS5cBsnyzO1Td0BY2Nw44HE0fmmRAYHjnsSYb//tNz5/h7SQiXvoJHA0mvzhOYj+TBrFkvdUMYPhG0ELV+R+MNFP8R+n3mqUQwgVeYuTfcC7l0MLFncjRN9t5ZURZafZG/resXgUtFA9OEvraogGrzkgB1QC5z8zYYG690Hzisc302o0Chzh8kQoYHyesAAF7p0W1Rw/9G21ZFTKbl4JkKzQDb6KLTzGA9N4KHWsj9Pq9F3TF91i2UV/0UanH54KwQ9YH1toxHK3k7ILnDS5Oqipnv9GR+sTHp976hafwsAq3mJWyVYxm5PMxiNb6VNMhkj5V0sy7aqwZNpyzTx9OCRw4MnMX81BjDvGa7/z81//+leInHXfkxmEGGPU3DLNMZ2AU3wNa23lAly3ocriLbcER5r916axJ996A9rFqltvKRxcqcky81S0Z24klCa57NszA2A0+TJCIbDLt79hLnK44fxXnT0bQPnbHx/JGmT3vfo7Xwu9PHhhS2CHC7sIiDT5zxgij9gsA/5yVMiVuTuAgA5hwiUyjTL6Gbb8ekCA6wPD2BD4JBJAir8/riGw8cfXpZrOtAmeewXFQ7GCVdzbjDXJFO8ku+OAN3nGICtPzL71hNlgkOOtb5UqpjXvsIzL1Q0u/FrNWPVbW89YL9v95/468tThrADlwyuqzFHqTqYo/opJyJHUIuEg5LO7fcYlIOvtxErgFeYIPA2+dW6oSA/ewyhCjAObOpCJ0eMfNRoAbomqVxRafMSnsgrwWzKAmLPT92y8f5jpxRuWkwqBHa4XgJOv256KwvRdECkOjmPAkos8AMgZ453kGhOrPiTvJX77V1KvrzaVMA4aUnRdTKx8YJh6dIOXEihH7qSatSIDoWnRd2tIBfnE86MwOTiLrlhqFLv4lI7/uumz1jmQww8XSUDgqOH1gCvrztXNSpEn0LiUAcKF90BWUQHi8Yudxo5i0t82injNxyGIHBfAAR+eRQTZxLduuh4E3eBZRIrGecOHYs+dVfARIKESXgkVT07ZhVnphqldCTRag9cAWfyTuQQ5/OmTgsD7RdH8vEVZhTg4azikujqIvqirkitjdQ1PJSRUyw2qCRR5sWX6rteNomy128x7lrY4OBt9waHHHi0cWCQSRXe84hXhPicX4En20OlEYFTzhnZJV09Z7qX4y89b5LmW6DsXUQ6s85JnPeWpkugm//ZhvCRQpVk9dxdWKCrys78RAGZqYRwOIr71VZYNQLwGbfYvcxxit89OKfSM6Z13oH7mz3LuySN1tzhhJdFXoD3d+64jIdAPtdygWjHp47cE76XwI/3jGyEjB48XU86zDzFjPefms/9F/Z4G7qacqP7nvrQSKrnffjhgFAc1NfgcPNzzQaUeYrs3AggsHblOtsKSe7BIP4df/3j5kcxB+MQKrp7cnvH8VxyJgUpZT/ihVriXXCDbV5kU5TAOzYGsD94XvZfskd+JCcDyiie6KL6UVtHuVE8ZDp/TBB2DezbaqrMCcAmx4rgXWr2mkt30SaUedhCBvvzsRbX1szV4aorU02gwS7uTIntOuAqeddpPQkmgkiqarFVNm+MFukw/pM0PzkZ51piHInmLADrYhxIpXH/8bSoEqht4Sb45eQ4EPq8OHOQFOJdGMT+dsjuAAZbW3qVLXQfQLf76BRQTAiew32QOgKFTsJI3HB8yIETf0oHbp1DLOecxWYM7MZeEU5XvvnqcHPSAD0frzVBUt/5TcrJguXvCDl2l0db9rhJ15XghrRN7MeagmttgFEYFR7iXcK582fNf4OCWPa6EATeVUGbx2sC61yLmHjh8eEODh7vWytZwy85JwoXXHDCf6mq6cXpiEQ4OIIEKOAyCKK8OyvyDAKJ4wisfWGH7lcU4zb54U6ple7WLxkea01dDX370bfKeK194fQqknijmkoU9//pnE8jJf307wfnzlDLlzMpAx1gjpwyppvC397WNGPe0U9Usib4oinrgccNsFIfDpxLiQx9RqhA6MHIeh7TkGzGX0EtnjFaNSW7ZK5hbagJVFPg4KeceaXA5SiucgSrFbPIxEHgjpcS5zNHHBC55yZ05OlbB2GT7ZCq4P/AP8K3XwqMq3k3MvLsbQ2DXqRx7rgN3SqFt/BohAW6JqnddB6ToNQK7rDjKBdJgagpn8m4YIYF71N3fOirNBJd76LzlI8NMP4cLmK+26l1GOXalxXExxdhA5CAWlSDcLnP+/uVTVqI8+8VX/+miRQOKq6gSOHl4fei53bWW2zyZuGbFFISjdDt9Y/9DRsFdYgOsJpa/ZgJwcMuL3vt3WWK9g/ZYfyU9cPPPv/MXbIMLsgC323JJdsP2opjstdmYl87/siwBRgaMTLP3AktXSuql+I/3ZM0PIDakillFbQpNyQHMPDsE5QwKtY6+aZMdEEW9eMZYVgpnzIG3TXohxW99KbDMDxw47AKAc/1OPByIXx5S7CZeRWCZLy4c/jt0gOvOtWTLPLHBdcMh5TcSWOYbm51/1jnCgfQ5adn3cFQxxkp6ePD/TwFWUDggpgQAALAbAJ0BKpAASAA+KRKHQqGhCt2CEgwBQliANbX93jP4o/kVz7muncf9sP8tl6PHP91/Lz+ue9X1AfaB7gH6Mf2bqMeYD+S/07/Sf1D3sPQB+M3uAfqr1gHoAfrf6VP+n/w/wR/s7/yP9N8A38p/p3/F/P/RKOxD/AN4AGsxc/4D1Cc8L0v/zvcJ/kP9B/2PAHfqqW4wqjT2alaM3ul0o8oqIBhl92U4e5oHCeu8VjpMRXDyzPFfSKHiHE0bFOkrPdmpeZdEjD97r/tVWovMYh0XNn4o0z5Ghsjl/od6Jwd7BUMQEfwAAP7/YB3ftPm40psvuituK2/hhWElmfFJMPuAZGBY/HnWkdeuQSU2m/4YUHynGkCqcoS70P3NX3PO7xrqd0scrsZgYnPgsWhWJmBe43PtE+ujcTsZUvYiMw5CI2FhPriutJVypXkSgGIkLxUBA/j9GIo+Kz+wBt8O+a2pPqPHz/vK95ifeBWncYtklxxkIVpaS4Ae25RjdrKgLJ5r1YCzPKnNKwapG2LcLVvZDIFPTbhMOKm9S1l4EXVpWx8trLMdMGMKc5lDhbOQy8Ejn/aYAr1BnO1ohaWxx/R0Nvpv9xjX+BdqNlSby5FR9t5tFQ7kYsZJSOqca5ebFvh80DNAur2zhqBrmfK5qUNU/6AztMhfXbUb8Ez3z5jzORPx790RX3E7epvF7B0cA/bhF7vABQiY32ekX9rzl2S87/3tiH58/H85y6xRWl2JICT6b9TsD5qY0vLwAILdZvvwhNreW/0iOoyjvA35vncequ/yaRlZzxdayHmVHZfBaonfzRIpFVBl65oLaxcXo6VKi/ALKJpEzvLULqOC5Y3k6ExRc/xTz147HRN2zI7XjYc0OdyPMTJn2+YkXVC37aZKNxAImRdKultzLnIC0Py09p0QMmVRek77GQiALdb7nHD7v/8oeE1ndGarMBI/B305uLuut0T848kIE8XtuFOm+O4+cE/788AtJ+HcgFqhPvIWHcSmKxyBb3CYxaOgtxKT4Rk9btNasR2PLY1yQl9YVoHXREaoGwDFKYtc7kF6qsSsLmP3+d7bvmSOsnFGmFETt/3OrUf94PEx8rBmhqmQn+5WQ/FdJRhX//KddxJ7Dvtd/4EuX5RCWfnpnp1pQ6X7XZiGoS076e1vdAXmJd0HSvjZ04f91fr0fnYxHiapO7Do/qKf+by7+fw++iwmxbTBnNG1bPLvZmJyXHWH+0+h//xILuqkt9nqDDVWjLz3SHDVhmp0DHPP9RYsPsLGbhi7h58fOTqRTF8lKQ83/CuJ0wH/9hv/17Dj680gLo0p0S9iLMiw6hkltvzI52hj8phRkgl9k8lNvV75uTOHLx+96JTESYDxZ4vgepLZM1cO6rTHpvJHr7sp/8GCu8dIk06OunUK/fO6ScBhprvQemXxyYKdnZuqYXmO896aPinIumfa1HVKpEDuThKJ34nEz1SZPqOAhZJb8+tgySKRCRiFSahnMa0J0UW6Icag8kWmyYCs/5qmkwTGk0eBIJTVceqt1+Kp8iH8ZeIM5NIfP66U5rP+f0R9+iXYcVCHBsINIAAiggAA") no-repeat left center / contain; }
+.marca-sep { width: 1px; height: 40px; background: var(--linea); flex: none; }
+.marca-titulos { min-width: 0; }
+h1 { font-size: clamp(22px, 2.7vw, 29px); font-weight: 750; letter-spacing: -.018em; color: var(--marca-2); }
+.lema { color: var(--suave); margin-top: 3px; font-size: 14.5px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.boton { min-height: 44px; padding: 9px 16px; border-radius: 11px; border: 1px solid #b4c1d0; background: #fff; font-weight: 600; font-size: 15px; line-height: 1.3; }
+.boton:hover { background: var(--claro); border-color: var(--marca); }
+.boton.lleno { background: var(--marca); border-color: var(--marca); color: #fff; }
+.boton.lleno:hover { background: #003ecb; border-color: #003ecb; }
+/* La pastilla blanca se desliza hasta lo elegido: el borde que va adelante llega primero y se estira */
+.desliza { position: relative; isolation: isolate; }
+.desliza::before { content: ""; position: absolute; z-index: -1; left: var(--l, 0); right: var(--r, 0); top: var(--t, 0); bottom: var(--b, 0); opacity: var(--o, 0); border-radius: 9px; background: #fff; box-shadow: 0 1px 3px rgba(21, 43, 71, .25); transition: left var(--atras, .2s) var(--curva), right var(--ante, .2s) var(--curva), top var(--atras, .2s) var(--curva), bottom var(--ante, .2s) var(--curva), opacity .15s; --curva: cubic-bezier(.3, .8, .3, 1); }
+.desliza[data-va="mas"] { --ante: .18s; --atras: .36s; } .desliza[data-va="menos"] { --ante: .36s; --atras: .18s; }
+.desliza.quieto::before { transition: none; }
+.selector { display: inline-flex; padding: 3px; border-radius: 12px; background: #d9e2ec; }
+.selector button { min-height: 38px; min-width: 44px; padding: 5px 13px; border: 0; border-radius: 9px; background: none; font-weight: 600; font-size: 14.5px; color: #3c4a5b; }
+.selector button[aria-pressed="true"] { color: var(--marca-2); }
+
+/* Las dos partes de la página, siempre a mano */
+.riel { position: sticky; top: 10px; z-index: 6; width: fit-content; max-width: 100%; margin-bottom: 16px; border-radius: 17px; background: rgba(233, 240, 247, .72); border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 1px 2px rgba(21, 43, 71, .08), 0 8px 24px rgba(21, 43, 71, .13); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); }
+.riel .selector { display: flex; padding: 5px; background: none; }
+.riel .selector::before { border-radius: 12px; }
+.riel button { min-height: 44px; padding: 6px 22px; font-size: 16px; }
+/* El resultado, abajo, mientras no se ve en la página */
+.mini { position: fixed; z-index: 6; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); translate: -50% 24px; opacity: 0; visibility: hidden; width: max-content; max-width: calc(100% - 24px); display: flex; align-items: baseline; gap: 2px 12px; padding: 10px 18px; border-radius: 16px; background: rgba(255, 255, 255, .8); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 8px 28px rgba(21, 43, 71, .22); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); transition: translate .28s cubic-bezier(.3, .8, .3, 1), opacity .2s, visibility .2s; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.mini.sale { translate: -50% 0; opacity: 1; visibility: visible; }
+.mini b { font: 680 20px/1.2 var(--titulo); color: var(--marca-2); font-variant-numeric: tabular-nums; }
+main[data-ver="prestamo"] .deRefi, main[data-ver="refi"] .dePrestamo { display: none !important; }
+
+.caja { background: var(--papel); border-radius: 18px; padding: 22px; border: 1px solid rgba(219, 228, 240, .9); box-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 26px rgba(15, 23, 42, .07); }
+#cajaResultado, #cajaRefi { border-top: 3px solid var(--marca); }
+.caja > h2, .caja .cabeza h2 { font-size: 20px; font-weight: 660; color: var(--marca-2); }
+.nota { color: var(--suave); font-size: 14.5px; }
+.rejilla { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 18px; align-items: start; }
+.columna { display: grid; gap: 18px; min-width: 0; }
+.ancho { margin-top: 18px; }
+
+/* Campos */
+.campo { margin-top: 18px; }
+.campo > .fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.campo > .fila + .fila { margin-top: 8px; }
+label, .rotulo { font-weight: 600; font-size: 15px; }
+.entrada { display: inline-flex; align-items: center; height: 46px; border: 1.5px solid var(--campo); border-radius: 11px; background: #fff; padding: 0 11px; }
+.entrada:focus-within { border-color: #0052ff; box-shadow: 0 0 0 3px rgba(0, 82, 255, .22); }
+.entrada:has([aria-invalid="true"]) { border-color: var(--mal); box-shadow: 0 0 0 3px rgba(180, 35, 24, .16); }
+.entrada input { border: 0; background: none; outline: 0; width: 100%; min-width: 0; height: 100%; font-weight: 650; font-size: 17px; padding: 0 4px; font-variant-numeric: tabular-nums; }
+.entrada span { color: var(--suave); font-weight: 600; }
+.grande { width: 150px; } .media { width: 132px; }
+.entrada.der input { text-align: right; }
+.aviso { color: var(--mal); font-size: 14px; font-weight: 600; margin-top: 5px; }
+.aviso:empty { display: none; }
+input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 32px; margin: 6px 0 0; background: none; cursor: pointer; touch-action: pan-y; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--marca) var(--p, 0%), #cbd6e2 var(--p, 0%)); }
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--marca) var(--p, 0%), #cbd6e2 var(--p, 0%)); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: #fff; border: 6px solid var(--marca); box-shadow: 0 1px 4px rgba(21, 43, 71, .35); transition: scale .15s, border-width .15s; }
+input[type="range"]:active::-webkit-slider-thumb { scale: 1.2; border-width: 7px; }
+input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 6px solid var(--marca); box-shadow: 0 1px 4px rgba(21, 43, 71, .35); }
+.plazos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(38px, 1fr); margin-top: 6px; padding: 3px; border-radius: 12px; background: #d9e2ec; }
+.plazos button { min-height: 40px; padding: 0; border: 0; border-radius: 9px; background: none; font-weight: 600; font-size: 15px; color: #3c4a5b; }
+.selector button:hover, .plazos button:hover { color: #0b1a2c; }
+.plazos button[aria-pressed="true"] { color: var(--marca-2); font-weight: 680; }
+.igual { font-size: 14.5px; color: var(--suave); }
+.fecha input:focus, .fecha input:focus-within { outline: 3px solid #0052ff; outline-offset: 2px; }
+.fecha { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--linea); }
+.fecha input, .abono select { height: 46px; border: 1.5px solid var(--campo); border-radius: 11px; background: #fff; padding: 0 10px; font-weight: 600; font-size: 16px; }
+
+/* Cada cuánto se paga */
+.formas { display: grid; gap: 6px; margin-top: 14px; }
+.formas label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 11px; align-items: center; min-height: 52px; padding: 8px 13px; border: 1.5px solid var(--linea); border-radius: 12px; cursor: pointer; }
+.formas::before { border-radius: 12px; background: #eef5fc; box-shadow: inset 0 0 0 2px var(--marca); }
+.formas label:hover { border-color: var(--campo); }
+.formas label:has(:checked) { border-color: transparent; }
+.formas label:has(:focus-visible) { outline: 3px solid #0052ff; outline-offset: 2px; }
+.formas input { width: 20px; height: 20px; margin: 0; accent-color: var(--marca); outline: 0; }
+.formas b { font-weight: 650; font-variant-numeric: tabular-nums; }
+.formas small { grid-column: 2 / -1; font-size: 14px; font-weight: 500; color: var(--suave); }
+.formas small.gana { color: #0b6b4a; font-weight: 600; }
+.formas + .nota { margin-top: 12px; }
+
+/* Abonos */
+.abono { padding: 14px 0; border-bottom: 1px solid var(--linea); }
+.abono:first-child { padding-top: 16px; }
+.abono .linea { display: grid; grid-template-columns: minmax(84px, 1fr) minmax(160px, 1.5fr) 38px; gap: 6px; align-items: end; }
+.abono .linea2 { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.abono .desde { display: flex; align-items: center; gap: 8px; flex: none; }
+.abono .desde label { margin: 0; } .abono .desde .entrada { width: 56px; height: 42px; }
+.abono.nuevo { animation: entra .32s cubic-bezier(.3, .8, .3, 1); }
+@keyframes entra { from { opacity: 0; translate: 0 -10px; } }
+.abono label { display: block; font-size: 13.5px; color: var(--suave); margin-bottom: 3px; }
+.abono select, .abono .entrada { width: 100%; }
+.abono .entrada { padding: 0 8px; }
+.abono .entrada input { font-size: 16px; }
+.abono select { padding: 0 26px 0 10px; font-size: 15px; }
+/* Selector y fecha: mismo marco que las casillas, con flecha propia y respuesta al cursor y al teclado */
+.abono select, .fecha input { -webkit-appearance: none; appearance: none; color: var(--tinta); cursor: pointer; box-shadow: 0 1px 2px rgba(21, 43, 71, .06); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.abono select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230052ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center / 12px 8px; }
+.fecha input { padding-right: 8px; }
+.fecha input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .7; padding: 5px; border-radius: 7px; transition: background-color .15s, opacity .15s; }
+.fecha input::-webkit-calendar-picker-indicator:hover { opacity: 1; background-color: var(--claro); }
+.abono select:hover, .fecha input:hover { border-color: var(--marca); background-color: #f7fbff; }
+.abono select:focus-visible, .fecha input:focus-visible { outline: 3px solid #0052ff; outline-offset: 2px; border-color: #0052ff; }
+.abono select:focus-visible { background-color: #fff; }
+.abono .quitar { width: 38px; }
+.quitar { width: 40px; height: 46px; border: 0; border-radius: 10px; background: none; color: var(--suave); font-size: 22px; line-height: 1; }
+.quitar:hover { background: #fbe9e7; color: var(--mal); }
+.abono .nota { line-height: 1.35; }
+.agregar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+/* Refinanciar */
+.tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 28px; }
+.tres .campo > .fila { min-height: 46px; }
+.tres label { line-height: 1.25; } .tres .entrada { width: 112px; flex: none; } .tres .campo:last-child .entrada { width: 128px; }
+#refiPlazos { grid-template-columns: 1.4fr; }
+@media (min-width: 761px) { .tres .campo > .fila:first-child { flex-direction: column; align-items: stretch; gap: 5px; } .tres .campo .entrada, .tres .campo:last-child .entrada { width: 100%; } .tres .entrada input { text-align: left; } }
+.extras { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linea); }
+.extras .fila { display: flex; align-items: center; gap: 12px; }
+.interruptor { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.interruptor input { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 54px; height: 32px; margin: 0; border-radius: 16px; background: #76859a; cursor: pointer; transition: background .2s; }
+.interruptor input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 13px; background: #fff; box-shadow: 0 1px 3px rgba(21, 43, 71, .4); transition: left .26s cubic-bezier(.3, 1.3, .5, 1), width .16s, height .16s, top .16s; }
+.interruptor input:checked { background: var(--marca); } .interruptor input:checked::before { left: 25px; }
+.interruptor:active input::before { width: 34px; height: 22px; top: 5px; } .interruptor:active input:checked::before { left: 17px; }
+.ojo { margin-top: 14px; padding: 11px 14px; border-radius: 11px; background: #fdf1e3; color: #6b3d05; font-size: 15px; font-weight: 600; }
+#gRefi svg { cursor: ew-resize; }
+.aqui { margin-top: 14px; }
+
+/* Resultado */
+.resultado { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 36px; align-items: center; }
+.pago dt, .pago .rotulo { color: var(--suave); font-weight: 600; font-size: 15px; }
+.cifra { font: 680 clamp(40px, 5vw, 54px)/1.1 var(--titulo); letter-spacing: -.02em; color: var(--marca-2); }
+.frase { font: 640 clamp(19px, 2.2vw, 23px)/1.35 var(--titulo); color: var(--marca-2); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.resumen { margin-top: 18px; }
+.resumen th, .resumen td { padding: 9px 8px; text-align: right; border-top: 1px solid var(--linea); }
+.resumen thead th { border-top: 0; font-size: 14.5px; }
+.resumen th:first-child { text-align: left; padding-left: 0; font-weight: 500; color: var(--suave); }
+.resumen td:last-child, .resumen th:last-child { padding-right: 0; }
+.resumen td { font-weight: 600; }
+
+/* Gráficos */
+.leyenda { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 4px; font-size: 14.5px; color: var(--tinta); padding: 0; list-style: none; }
+.leyenda li { display: flex; align-items: center; gap: 7px; }
+.leyenda i { flex: none; width: 18px; height: 3px; border-radius: 2px; }
+.leyenda i.cuadro { width: 13px; height: 13px; border-radius: 3px; }
+.c-capital { background: var(--capital); } .c-interes { background: var(--interes); } .c-base { background: var(--base); }
+.grafico { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.grafico svg { display: block; width: 100%; overflow: visible; cursor: crosshair; }
+.grafico text { font: 13px var(--letra); fill: var(--suave); font-variant-numeric: tabular-nums; }
+.grafico text.fuerte { font-weight: 650; fill: var(--tinta); }
+.grafico text.halo { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.grafico .guia, .grafico .marco { transition: x .12s, width .12s; }
+.globo { position: absolute; top: 0; left: 0; pointer-events: none; transform-origin: 50% 0; transition: transform .14s ease-out, rotate .35s cubic-bezier(.3, 1.6, .5, 1); background: var(--marca-2); color: #fff; border-radius: 10px; padding: 8px 11px; font-size: 13.5px; line-height: 1.45; white-space: nowrap; box-shadow: 0 4px 14px rgba(21, 43, 71, .3); }
+.globo b { font-weight: 650; }
+.globo div { display: flex; align-items: center; gap: 7px; }
+.globo i { width: 13px; height: 3px; border-radius: 2px; }
+.subtitulo { font-size: 17px; font-weight: 640; color: var(--marca-2); margin-top: 22px; }
+
+.mes { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--linea); }
+.mes .fila { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; }
+.barra { display: flex; gap: 2px; height: 28px; margin-top: 10px; }
+.barra > div { border-radius: 4px; min-width: 3px; }
+.partes { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 10px; }
+.partes div { display: flex; align-items: center; gap: 7px; }
+.partes i { width: 13px; height: 13px; border-radius: 3px; }
+.partes b { font-variant-numeric: tabular-nums; }
+.cuenta { margin-top: 12px; padding: 11px 14px; border-radius: 11px; background: var(--claro); font-size: 15px; }
+
+/* Comparar */
+.opciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.opcion { border: 1.5px solid var(--linea); border-radius: 14px; padding: 15px; }
+.opcion.tuya { border-color: var(--marca); background: #f7fafd; }
+.opcion h3 { font-size: 16px; font-weight: 650; display: flex; justify-content: space-between; align-items: center; min-height: 46px; }
+.opcion .pares { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.opcion .pares label, .opcion .pares .rotulo { display: block; font-size: 13.5px; color: var(--suave); margin-bottom: 3px; }
+.opcion .pares .entrada { width: 100%; padding: 0 8px; }
+.opcion .fijo { height: 46px; display: flex; align-items: center; font-weight: 650; font-size: 17px; }
+.opcion dl { margin-top: 12px; }
+.opcion dl div { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; }
+.opcion dt { color: var(--suave); }
+.opcion dd { font-weight: 650; font-variant-numeric: tabular-nums; }
+.opcion .contra { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--linea); font-weight: 600; font-size: 15px; min-height: 57px; }
+.comparar .leyenda { margin-top: 20px; }
+.barras { margin-top: 12px; display: grid; gap: 12px; }
+.barras .una { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 14px; align-items: center; }
+.barras .tira { display: flex; align-items: center; gap: 2px; }
+.barras .tira div { height: 24px; }
+.barras .tira div + div { border-radius: 0 4px 4px 0; }
+.barras .tira b { margin-left: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 650; }
+
+.meta .frase { margin: 12px 0; font-size: 19px; }
+details { border-top: 1px solid var(--linea); }
+.dudas { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; align-items: start; }
+details::details-content { block-size: 0; overflow: hidden; transition: block-size .28s cubic-bezier(.3, .8, .3, 1), content-visibility .28s allow-discrete; }
+details[open]::details-content { block-size: auto; }
+summary::after { transition: transform .28s; }
+summary { cursor: pointer; padding: 13px 28px 13px 0; font-weight: 600; position: relative; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 8px; height: 8px; border: solid var(--marca); border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); }
+details[open] > summary::after { transform: translateY(-30%) rotate(225deg); }
+details p { padding: 0 0 14px; color: #35424f; }
+.tabla { max-height: 460px; overflow: auto; margin-bottom: 14px; }
+.tabla th, .tabla td { padding: 7px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid #e6ebf1; font-size: 15px; }
+.tabla th:nth-child(2), .tabla td:nth-child(2) { text-align: left; }
+.tabla thead th { position: sticky; top: 0; background: #fff; box-shadow: inset 0 -1.5px var(--campo); font-weight: 650; }
+.tabla tr.conAbono td { background: #eaf2fb; }
+.tabla tr.finAno td { border-bottom-color: var(--campo); }
+footer { margin-top: 22px; font-size: 14px; color: var(--suave); max-width: 88ch; }
+
+@media (max-width: 980px) {
+  /* Una columna: el resultado queda justo después del préstamo */
+  .rejilla { grid-template-columns: minmax(0, 1fr); }
+  .rejilla > .columna { display: contents; }
+  .o1 { order: 1; } .o2 { order: 2; } .o3 { order: 3; } .o4 { order: 4; } .o5 { order: 5; }
+}
+@media (max-width: 760px) {
+  .hoja { padding: 12px 12px 36px; }
+  header { border-radius: 16px; }
+  .cinta { padding: 8px 14px; }
+  .cab-principal { padding: 14px 16px; }
+  .marca-sep { display: none; }
+  .marca-logo { width: 76px; height: 38px; }
+  .caja { padding: 18px 16px; border-radius: 16px; }
+  .opciones, .dudas { grid-template-columns: minmax(0, 1fr); }
+  .opcion .contra { min-height: 0; }
+  .barras .una { grid-template-columns: minmax(0, 1fr); }
+  .resultado, .tres { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .tres { gap: 0; } .extras .fila { flex: 1 1 100%; justify-content: space-between; }
+  .riel { width: auto; } .riel .selector button { flex: 1; padding: 6px 10px; }
+  .mini { width: calc(100% - 24px); justify-content: space-between; padding: 9px 14px; } .mini span { text-align: right; font-size: 14px; }
+}
+@media (max-width: 640px) {
+  .cinta-punto, .cinta-txt { display: none; }
+}
+@media (max-width: 370px) {
+  .caja { padding: 18px 13px; }
+  .abono .linea { grid-template-columns: minmax(0, 1fr) 38px; } .abono .linea > :nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
+  .resumen th, .resumen td { padding: 9px 3px; font-size: 14px; }
+}
+@media (forced-colors: active) { [aria-pressed="true"] { outline: 2px solid; outline-offset: -4px; } .interruptor input { border: 2px solid; } .interruptor input::before { background: ButtonText; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, *::details-content { transition: none !important; animation: none !important; } }
+@media print {
+  @page { margin: 10mm; }
+  body { background: #fff; font-size: 12px; }
+  body::before, .cinta, .acciones, .riel, .mini, .extras .interruptor:has(input:not(:checked)), .ojoRefi, #gRefi ~ *, .agregar, .quitar, .globo, .guia, .marco, .plazos, .selector, .cadencia, .meta, .preguntas, .comparar, input[type="range"], .mes, .detalle:not(:has(details[open])), summary { display: none !important; }
+  .hoja { padding: 0; max-width: none; } header { margin-bottom: 8px; border: 0; border-bottom: 2px solid var(--marca); border-radius: 0; box-shadow: none; } .cab-principal { padding: 0 0 8px; } .marca-logo { width: 64px; height: 32px; } .marca-sep { height: 28px; } h1 { font-size: 20px; } .lema { font-size: 12px; }
+  .caja { box-shadow: none; border: 1px solid #ccd5df; border-radius: 10px; padding: 10px 12px; break-inside: avoid; } .caja > h2 { font-size: 15px; }
+  .rejilla { grid-template-columns: 1fr 1.25fr; gap: 10px; align-items: stretch; } .rejilla > .columna { display: contents; }
+  .o1 { order: 1; } .o3 { order: 2; } .o2, .o4, .o5 { order: 3; grid-column: 1 / -1; }
+  .campo, .fecha { margin-top: 5px; } .fecha { padding-top: 5px; } label, .nota, .leyenda, .igual { font-size: 12px !important; }
+  .entrada, .fecha input, .abono select { height: 25px; border-color: #ccd5df; font-size: 12.5px !important; } .entrada input, .abono .entrada input { font-size: 12.5px; }
+  .abono { padding: 5px 0 !important; } .abono .linea { grid-template-columns: 1fr 1fr; } .abono .linea2 { margin-top: 3px; } .abono .desde .entrada { height: 25px; } main[data-ver="refi"] .o3, main[data-ver="refi"] .o4 { grid-column: 1 / -1; } main[data-ver="refi"] .o2 { grid-column: 2; order: 2; } .tres { grid-template-columns: 1fr; gap: 0; } .tres .campo > .fila:first-child { flex-direction: row; align-items: center; } .tres .campo .entrada, .tres .campo:last-child .entrada { width: 128px; } .tres .campo > .fila { min-height: 0; } .extras { margin-top: 5px; padding-top: 5px; } .cuenta, .ojo { font-size: 12px; margin-top: 6px; padding: 6px 10px; }
+  .resultado { grid-template-columns: auto minmax(0, 1fr); gap: 24px; } .cifra { font-size: 32px; } .frase { font-size: 17px; } .resumen { margin-top: 6px; } .resumen th, .resumen td { padding: 4px 6px; font-size: 12px; }
+  #gRefi svg { width: 54%; } .deRefi > .nota { display: none; } main[data-ver="refi"] .resumen th, main[data-ver="refi"] .resumen td { padding: 2px 6px; } .extras { gap: 0 20px; } .interruptor { min-height: 0; font-size: 12px; } .interruptor input { width: 30px; height: 18px; } .interruptor input:checked::before { left: 14px; top: 3px; width: 12px; height: 12px; } .o4 .subtitulo, .o4 .subtitulo ~ * { display: none !important; } .grafico svg { height: auto; width: 78%; margin: 0 auto; } .subtitulo { margin-top: 10px; font-size: 14px; } .ancho { margin-top: 10px; } footer { margin-top: 10px; font-size: 10.5px; max-width: none; }
+  .caja.detalle { break-inside: auto; } .tabla { max-height: none; overflow: visible; } .tabla thead th { position: static; } .tabla th, .tabla td { padding: 2px 6px; font-size: 10.5px; } tr { break-inside: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="hoja">
+  <header>
+    <div class="cinta">
+      <div class="cinta-izq">
+        <span class="cinta-badge">4RUY LAB</span>
+        <span class="cinta-punto" aria-hidden="true"></span>
+        <span class="cinta-txt" data-t="cinta">Motor de Interés Diario · 100% Local · Privacidad Total</span>
+      </div>
+      <div class="cinta-der">
+        <a class="cinta-link" href="/">4Ruy.com ↗</a>
+        <a class="cinta-link" id="linkLabs" href="/es/4ruy-labs/">4Ruy Labs ↗</a>
+        <div class="selector desliza" role="group" aria-label="Idioma / Language">
+          <button type="button" id="es" lang="es" aria-label="Español">ES</button><button type="button" id="en" lang="en" aria-label="English">EN</button>
+        </div>
+      </div>
+    </div>
+    <div class="cab-principal">
+      <div class="marca-cab">
+        <a class="marca-logo" href="/" aria-label="4Ruy.com"></a>
+        <span class="marca-sep" aria-hidden="true"></span>
+        <div class="marca-titulos">
+          <h1 data-t="titulo">Calculadora de préstamo</h1>
+          <p class="lema" data-t="lema">Mira cuánto pagas de intereses y qué pasa si abonas extra o refinancias.</p>
+        </div>
+      </div>
+      <div class="acciones">
+        <button type="button" class="boton lleno" id="compartir" data-t="compartir">Copiar enlace</button>
+        <button type="button" class="boton" id="imprimir" data-t="imprimir">Imprimir</button>
+      </div>
+    </div>
+  </header>
+  <noscript><p class="caja">Esta calculadora necesita JavaScript. / This calculator needs JavaScript.</p></noscript>
+
+  <nav class="riel" id="riel"><div class="selector desliza"><button type="button" id="verPrestamo" data-t="verPrestamo">Tu préstamo</button><button type="button" id="verRefi" data-t="verRefi">Refinanciar</button></div></nav>
+
+  <main data-ver="prestamo">
+    <div class="rejilla">
+      <div class="columna">
+        <section class="caja o1" aria-labelledby="tPrestamo">
+          <h2 id="tPrestamo">Tu préstamo</h2>
+          <div class="campo">
+            <div class="fila"><label for="monto" data-t="monto">¿Cuánto financias?</label><span class="entrada grande"><span aria-hidden="true">$</span><input id="monto" inputmode="decimal" autocomplete="off" maxlength="14" aria-describedby="montoAviso"></span></div>
+            <input type="range" id="montoR" min="1000" max="100000" step="500">
+            <p class="aviso" id="montoAviso" role="alert"></p>
+          </div>
+          <div class="campo">
+            <div class="fila"><label for="tasa" data-t="tasa">Interés anual (APR)</label><span class="entrada der media"><input id="tasa" inputmode="decimal" autocomplete="off" maxlength="7" aria-describedby="tasaAviso"><span aria-hidden="true">%</span></span></div>
+            <input type="range" id="tasaR" min="0" max="36" step="0.25">
+            <p class="aviso" id="tasaAviso" role="alert"></p>
+          </div>
+          <div class="campo">
+            <div class="fila"><label for="plazo" data-t="plazo">¿En cuánto tiempo?</label>
+              <div class="selector desliza" role="group" aria-labelledby="tPlazoU"><span class="oculto" id="tPlazoU" data-t="unidad">Escribir el plazo en</span><button type="button" id="uMeses" data-t="meses">Meses</button><button type="button" id="uAnos" data-t="anos">Años</button></div></div>
+            <div class="fila"><p class="igual" id="plazoIgual"></p><span class="entrada der media"><input id="plazo" inputmode="decimal" autocomplete="off" maxlength="5" aria-describedby="plazoAviso plazoIgual"><span id="plazoU" aria-hidden="true"></span></span></div>
+            <input type="range" id="plazoR">
+            <p class="aviso" id="plazoAviso" role="alert"></p>
+            <div class="plazos desliza" id="plazos" role="group"></div>
+          </div>
+          <div class="fecha"><label for="inicio" data-t="inicio">Fecha del préstamo</label><input type="date" id="inicio" min="2000-01-01" max="2099-12-31"></div>
+        </section>
+
+        <section class="caja o3 cadencia dePrestamo" aria-labelledby="tFormas">
+          <h2 id="tFormas" data-t="formasTitulo">¿Cada cuánto pagas?</h2>
+          <p class="nota" data-t="formasNota">Algunos bancos te dejan partir tu pago mensual. Elige uno y mira qué cambia.</p>
+          <div class="formas desliza" id="formas" role="radiogroup" aria-labelledby="tFormas"></div>
+          <p class="nota" data-t="formasOjo"></p>
+        </section>
+
+        <section class="caja o3 dePrestamo" aria-labelledby="tAbonos">
+          <h2 id="tAbonos" data-t="abonos">Abonos extra</h2>
+          <p class="nota" data-t="abonosNota">Dinero que das además de tu pago normal. Va completo a bajar la deuda.</p>
+          <div id="abonos"></div>
+          <div class="agregar">
+            <button type="button" class="boton lleno" id="masAbono" data-t="masAbono">Agregar abono</button>
+            <button type="button" class="boton" id="sinAbonos" data-t="sinAbonos">Quitar todos</button>
+          </div>
+        </section>
+
+        <section class="caja meta o5 dePrestamo" aria-labelledby="tMeta">
+          <h2 id="tMeta" data-t="metaTitulo">¿Quieres terminar antes?</h2>
+          <p class="nota" data-t="metaNota">Elige en qué mes quieres dejar de deber.</p>
+          <div class="campo"><label for="meta" id="metaRotulo"></label><input type="range" id="meta" min="1" step="1"></div>
+          <p class="frase" id="metaFrase"></p>
+          <button type="button" class="boton" id="metaUsar" data-t="metaUsar">Agregar este abono</button>
+        </section>
+
+        <section class="caja o5 deRefi ojoRefi" aria-labelledby="tRefiOjo">
+          <h2 id="tRefiOjo" data-t="refiAntes">Antes de firmar</h2>
+          <p class="nota" data-t="refiConsejo"></p>
+        </section>
+      </div>
+
+      <div class="columna">
+        <section class="caja o2 dePrestamo" id="cajaResultado" aria-labelledby="tResultado">
+          <h2 class="oculto" id="tResultado" data-t="resultado">Resultado</h2>
+          <div class="resultado">
+            <div class="pago"><p class="rotulo" id="cuotaRotulo">Tu pago mensual</p><p class="cifra" id="cuota"></p></div>
+            <p class="frase" id="frase" aria-live="polite"></p>
+          </div>
+          <table class="resumen" id="resumen"></table>
+        </section>
+
+        <section class="caja o4 dePrestamo" aria-labelledby="tSaldo">
+          <h2 id="tSaldo" data-t="saldoTitulo">Cuánto debes, mes a mes</h2>
+          <ul class="leyenda" id="leySaldo"></ul>
+          <div class="grafico" id="gSaldo"></div>
+          <h3 class="subtitulo" data-t="parteTitulo">A dónde va lo que pagas cada mes</h3>
+          <ul class="leyenda"><li><i class="cuadro c-interes"></i><span data-t="alInteres">Intereses</span></li><li><i class="cuadro c-capital"></i><span data-t="alCapital">Baja tu deuda (capital)</span></li></ul>
+          <p class="nota" id="picos" hidden></p>
+          <div class="grafico" id="gPartes"></div>
+          <div class="mes">
+            <div class="fila"><label for="mira" id="miraRotulo"></label><span class="nota" data-t="miraNota">Mueve la barra o toca el gráfico</span></div>
+            <input type="range" id="mira" min="1" step="1">
+            <div class="barra" id="barraMes" aria-hidden="true"><div class="c-interes"></div><div class="c-capital"></div></div>
+            <div class="partes" id="partesMes"></div>
+            <p class="cuenta" id="cuentaMes"></p>
+            <button type="button" class="boton aqui" id="refiAqui" data-t="refiAqui">Refinanciar en este mes</button>
+          </div>
+        </section>
+
+        <section class="caja o2 deRefi" aria-labelledby="tRefi">
+          <h2 id="tRefi" data-t="refiTitulo">Si refinancias</h2>
+          <p class="nota" data-t="refiNota">Otro préstamo paga lo que debes ese día y empiezas de nuevo con ese monto.</p>
+          <div class="tres">
+            <div class="campo">
+              <div class="fila"><label for="refiMes" id="refiMesRotulo"></label><span class="entrada der media"><input id="refiMes" inputmode="numeric" autocomplete="off" maxlength="3" aria-describedby="refiMesAviso"></span></div>
+              <input type="range" id="refiMesR" min="1" step="1">
+              <p class="aviso" id="refiMesAviso" role="alert"></p>
+              <div class="plazos desliza" id="refiMeses" role="group"></div>
+            </div>
+            <div class="campo">
+              <div class="fila"><label for="refiTasa" data-t="refiTasa">Nuevo APR</label><span class="entrada der media"><input id="refiTasa" inputmode="decimal" autocomplete="off" maxlength="7" aria-describedby="refiTasaAviso"><span aria-hidden="true">%</span></span></div>
+              <input type="range" id="refiTasaR" min="0" max="36" step="0.25">
+              <p class="aviso" id="refiTasaAviso" role="alert"></p>
+            </div>
+            <div class="campo">
+              <div class="fila"><label for="refiPlazo" data-t="refiPlazo">Nuevo plazo</label><span class="entrada der media"><input id="refiPlazo" inputmode="numeric" autocomplete="off" maxlength="3" aria-describedby="refiPlazoAviso"><span data-t="abr" aria-hidden="true">meses</span></span></div>
+              <input type="range" id="refiPlazoR" min="1" max="120" step="1">
+              <p class="aviso" id="refiPlazoAviso" role="alert"></p>
+              <div class="plazos desliza" id="refiPlazos" role="group"></div>
+            </div>
+          </div>
+          <div class="extras">
+            <div><div class="fila"><label for="refiCostos" data-t="refiCostos">Costos, si hay</label><span class="entrada media"><span aria-hidden="true">$</span><input id="refiCostos" inputmode="decimal" autocomplete="off" maxlength="10" aria-describedby="refiCostosAviso"></span></div><p class="aviso" id="refiCostosAviso" role="alert"></p></div>
+            <label class="interruptor" id="refiHabitos"><input type="checkbox" role="switch" id="refiCuenta"><span data-t="refiCuenta">Contar mis abonos extra y forma de pago</span></label>
+          </div>
+          <p class="cuenta" id="refiDebe"></p>
+        </section>
+
+        <section class="caja o3 deRefi" id="cajaRefi" aria-labelledby="tRefiRes">
+          <h2 class="oculto" id="tRefiRes" data-t="resultado">Resultado</h2>
+          <div class="resultado">
+            <div class="pago"><p class="rotulo" id="refiRotulo"></p><p class="cifra" id="refiCifra"></p></div>
+            <p class="frase" id="refiFrase" aria-live="polite"></p>
+          </div>
+          <p class="ojo" id="refiOjo"></p>
+          <table class="resumen" id="refiTabla"></table>
+        </section>
+
+        <section class="caja o4 deRefi" id="cajaRefiGrafico" aria-labelledby="tRefiGrafico">
+          <h2 id="tRefiGrafico" data-t="refiGrafico">Cuánto debes si sigues igual o si refinancias</h2>
+          <ul class="leyenda" id="leyRefi"></ul>
+          <div class="grafico" id="gRefi"></div>
+          <p class="nota" data-t="refiArrastra">Arrastra en el gráfico para cambiar cuándo refinancias.</p>
+          <h3 class="subtitulo" data-t="refiFalta">Lo que te falta por pagar desde ese día</h3>
+          <ul class="leyenda"><li><i class="cuadro c-capital"></i><span data-t="refiDeuda">Lo que debes</span></li><li><i class="cuadro c-interes"></i><span data-t="alInteres">Intereses</span></li><li id="leyCostos"><i class="cuadro c-base"></i><span data-t="refiCostosCorto">Costos</span></li></ul>
+          <div class="barras" id="refiBarras"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="caja ancho comparar dePrestamo" aria-labelledby="tComparar">
+      <h2 id="tComparar" data-t="comparar">Compara tasas</h2>
+      <p class="nota" data-t="compararNota">El mismo monto con otro interés u otro plazo, pagando cada mes y sin abonos extra.</p>
+      <div class="opciones" id="opciones"></div>
+      <ul class="leyenda"><li><i class="cuadro c-capital"></i><span data-t="loPrestado">Lo que te prestan</span></li><li><i class="cuadro c-interes"></i><span data-t="alInteres">Intereses</span></li></ul>
+      <div class="barras" id="barras"></div>
+    </section>
+
+    <section class="caja ancho preguntas dePrestamo" aria-labelledby="tDudas">
+      <h2 id="tDudas" data-t="dudas">Preguntas frecuentes</h2>
+      <div class="dudas" id="dudas"></div>
+    </section>
+
+    <section class="caja ancho detalle dePrestamo" aria-labelledby="tTabla">
+      <h2 id="tTabla" data-t="tablaTitulo">Todos los pagos</h2>
+      <details id="detalle" class="ancho"><summary data-t="tablaVer">Ver la tabla completa</summary><div class="tabla" tabindex="0" role="region" aria-labelledby="tTabla"><table id="tabla"></table></div></details>
+    </section>
+  </main>
+  <footer data-t="legal"></footer>
+  <p class="mini" id="mini" aria-hidden="true"></p>
+</div>
+
+<script id="motor">
+/* Cálculo por saldo diario. Todo en centavos y centésimas de punto (15% = 1500), sin tocar la página. */
+var Motor = (function () {
+  "use strict";
+  const DIA = 86400000;
+  const LIMITES = { monto: [50000, 25000000], tasa: [0, 3600], meses: [6, 120], abono: [100, 25000000], abonos: 10, plazoNuevo: [1, 120], costos: [0, 2500000] };
+
+  // Días enteros desde 1970, en UTC: sin cambios de hora de por medio
+  const deFecha = (a, m, d) => Date.UTC(a, m - 1, d) / DIA;
+  function sumarMeses(inicio, k) { // del 31 pasa al último día del mes corto y luego vuelve al 31
+    const f = new Date(inicio * DIA), a = f.getUTCFullYear(), m = f.getUTCMonth() + k;
+    return Date.UTC(a, m, Math.min(f.getUTCDate(), new Date(Date.UTC(a, m + 1, 0)).getUTCDate())) / DIA;
+  }
+  // Pago mensual fijo: la fórmula de siempre, la misma de los contratos
+  function cuota(monto, tasa, meses) {
+    if (!tasa) return Math.round(monto / meses);
+    const r = tasa / 120000;
+    return Math.round(monto * r / (1 - Math.pow(1 + r, -meses)));
+  }
+  // saldo × tasa ÷ 365 × días
+  const interes = (saldo, tasa, dias) => Math.round(saldo * tasa * dias / 3650000);
+  // Partir el pago mensual: cuántas partes y en qué fechas. Dos veces al mes: a los 15 días y en la fecha de siempre
+  const PARTES = { mes: 1, quincena: 2, dos: 2, semana: 4 };
+  function fechaPago(inicio, forma, j) {
+    if (forma === "dos" || forma === "semana") return inicio + j * (forma === "dos" ? 14 : 7);
+    if (forma === "quincena") return j % 2 ? sumarMeses(inicio, (j - 1) / 2) + 15 : sumarMeses(inicio, j / 2);
+    return sumarMeses(inicio, j);
+  }
+  // Cada cuánto se puede abonar. Los de varias veces al mes caen en las mismas fechas que los pagos partidos
+  const CADAS = ["una", "semana", "dos", "quincena", "mes", "ano"], RITMOS = ["semana", "dos", "quincena"];
+  const cae = (a, k) => k === a.mes || (k > a.mes && (a.cada === "mes" || (a.cada === "ano" && (k - a.mes) % 12 === 0)));
+
+  // El abono de una vez, de cada mes o de cada año entra el mismo día del pago de ese mes (del último, si hay varios), después
+  // de pagar el interés ("golpe"). Los que caen entre dos pagos bajan la deuda ese día; su interés se cobra en el pago que sigue.
+  // "pagos" tiene cada pago; "filas" los junta por mes del préstamo. Pagando cada mes son iguales.
+  function plan(p, abonos) {
+    const mensual = cuota(p.monto, p.tasa, p.meses), pago = Math.ceil(mensual / (PARTES[p.forma] || 1)), vence = sumarMeses(p.inicio, p.meses), pagos = [], filas = [];
+    const lista = abonos || [], delMes = lista.filter((a) => !RITMOS.includes(a.cada)), ritmos = RITMOS.map((cada) => ({ cada, n: 1, de: lista.filter((a) => a.cada === cada) })).filter((r) => r.de.length);
+    ritmos.forEach((r) => { r.cae = fechaPago(p.inicio, r.cada, 1); });
+    const toma = (dia) => ritmos.reduce((t, r) => { if (r.cae !== dia) return t; r.cae = fechaPago(p.inicio, r.cada, ++r.n); return r.de.reduce((s, a) => s + (k >= a.mes ? a.monto : 0), t); }, 0);
+    let saldo = p.monto, antes = p.inicio, intereses = 0, extras = 0, k = 1, finMes = sumarMeses(p.inicio, 1), fecha = fechaPago(p.inicio, p.forma, 1);
+    for (let j = 1; saldo > 0; j++) {
+      const luego = fechaPago(p.inicio, p.forma, j + 1), debia = saldo;
+      let junto = 0, corte = antes, extra = 0, entre = false;
+      while (saldo && ritmos.length) {
+        const dia = Math.min(...ritmos.map((r) => r.cae));
+        if (dia >= fecha) break;
+        while (dia > finMes) finMes = sumarMeses(p.inicio, ++k);
+        const x = Math.min(saldo, toma(dia));
+        if (x) { junto += saldo * (dia - corte); corte = dia; saldo -= x; extra += x; entre = true; }
+      }
+      if (saldo) { while (fecha > finMes) finMes = sumarMeses(p.inicio, ++k); junto += saldo * (fecha - corte); } else fecha = corte; // un abono liquidó antes del pago
+      const dias = fecha - antes, i = interes(junto, p.tasa, 1);
+      const paga = luego > vence ? saldo + i : Math.min(pago, saldo + i); // el último pago del plazo cierra la cuenta
+      saldo -= paga - i;
+      if (ritmos.length) { const x = Math.min(saldo, toma(fecha)); saldo -= x; extra += x; }
+      const golpe = luego > finMes ? Math.min(saldo, delMes.reduce((t, a) => t + (cae(a, k) ? a.monto : 0), 0)) : 0;
+      saldo -= golpe; extra += golpe;
+      intereses += i; extras += extra;
+      pagos.push({ mes: k, fecha, dias, debia, interes: i, pago: paga, capital: paga - i, extra, golpe, entre, saldo });
+      const f = filas[k - 1];
+      if (!f) filas.push(Object.assign({ veces: 1 }, pagos[j - 1]));
+      else { f.veces++; f.fecha = fecha; f.dias += dias; f.interes += i; f.pago += paga; f.capital += paga - i; f.extra += extra; f.golpe += golpe; f.entre = f.entre || entre; f.saldo = saldo; }
+      antes = fecha; fecha = luego;
+    }
+    return { cuota: mensual, pago, pagos, filas, intereses, extras, total: p.monto + intereses, meses: filas.length, fin: antes };
+  }
+  // Abono mensual más bajo, en dólares enteros, para terminar en el mes "meta" o antes
+  function abonoPara(p, abonos, meta) {
+    const llega = (d) => plan(p, abonos.concat({ monto: d * 100, mes: 1, cada: "mes" })).meses <= meta;
+    if (plan(p, abonos).meses <= meta) return 0;
+    let no = 0, si = Math.ceil(p.monto / 100);
+    while (si - no > 1) { const m = Math.floor((no + si) / 2); if (llega(m)) si = m; else no = m; }
+    return si;
+  }
+
+  // Refinanciar: el préstamo sigue igual hasta el mes "r.mes"; ese día otro préstamo paga lo que se debe (más los costos).
+  // r.meses 0 = los mismos meses que faltaban. Los abonos que venían después siguen en el préstamo nuevo.
+  function refinanciar(p, abonos, r) {
+    const actual = plan(p, abonos), max = actual.meses - 1;
+    if (max < 1) return null;
+    const k = Math.min(r.mes, max), f = actual.filas[k - 1], meses = r.meses || p.meses - k, monto = f.saldo + r.costos;
+    const siguen = abonos.filter((a) => a.mes > k || a.cada !== "una").map((a) => Object.assign({}, a, { mes: a.mes > k ? a.mes - k : a.cada === "ano" ? 12 - (k - a.mes) % 12 : 1 }));
+    const nuevo = plan({ monto, tasa: r.tasa, meses, inicio: f.fecha, forma: p.forma }, siguen), faltan = actual.filas.slice(k), suma = (c) => faltan.reduce((t, x) => t + x[c], 0);
+    return {
+      mes: k, max, veces: actual.pagos.filter((x) => x.mes <= k).length, fecha: f.fecha, debe: f.saldo, monto, plazo: meses, actual, nuevo,
+      sigue: { pago: actual.pago, meses: actual.meses - k, intereses: suma("interes"), falta: suma("pago") + suma("extra"), fin: actual.fin },
+      cambio: { pago: nuevo.pago, meses: nuevo.meses, intereses: nuevo.intereses, falta: nuevo.total, fin: nuevo.fin }
+    };
+  }
+
+  // Lo escrito. Devuelve un entero o null; nunca se ejecuta ni se inserta como código
+  const leer = {
+    dinero(t) { const x = String(t).trim().replace(/^\$\s*/, "").replace(/,/g, ""); return /^\d{1,14}(\.\d{0,2})?$/.test(x) ? Math.round(parseFloat(x) * 100) : null; },
+    tasa(t) { const x = String(t).trim().replace(/\s*%$/, "").replace(",", "."); return /^(\d{1,3}(\.\d{0,3})?|\.\d{1,3})$/.test(x) ? Math.round(parseFloat(x) * 100) : null; },
+    entero(t) { const x = String(t).trim(); return /^\d{1,3}$/.test(x) ? Number(x) : null; },
+    anos(t) { const x = String(t).trim().replace(",", "."); return /^\d{1,2}(\.\d{0,2})?$/.test(x) ? Math.round(parseFloat(x) * 12) : null; },
+    fecha(t) { const x = /^(20\d\d)-(\d\d)-(\d\d)$/.exec(String(t)); if (!x) return null; const d = deFecha(+x[1], +x[2], +x[3]); return new Date(d * DIA).toISOString().slice(0, 10) === t ? d : null; }
+  };
+  const dentro = (v, l) => v !== null && v >= l[0] && v <= l[1];
+
+  // El enlace compartido lleva solo números; lo que no encaja se ignora
+  function deEnlace(t) {
+    const r = {}, q = new URLSearchParams(String(t).slice(0, 700).replace(/^#/, ""));
+    const toma = (k, lee, l) => { const v = q.has(k) ? lee(q.get(k)) : null; if (v !== null && (!l || dentro(v, l))) return v; };
+    r.monto = toma("monto", leer.dinero, LIMITES.monto); r.tasa = toma("apr", leer.tasa, LIMITES.tasa); r.meses = toma("meses", leer.entero, LIMITES.meses);
+    r.inicio = toma("fecha", leer.fecha);
+    if (Object.keys(PARTES).includes(q.get("pago"))) r.forma = q.get("pago");
+    if (q.get("idioma") === "en" || q.get("idioma") === "es") r.idioma = q.get("idioma");
+    if (q.has("abonos")) r.abonos = q.get("abonos").split(",").slice(0, LIMITES.abonos).map((x) => {
+      const p = x.split("-"), monto = leer.dinero(p[0]), mes = leer.entero(p[1] || "");
+      return p.length === 3 && dentro(monto, LIMITES.abono) && dentro(mes, [1, LIMITES.meses[1]]) && CADAS.includes(p[2]) ? { monto, mes, cada: p[2] } : null;
+    }).filter(Boolean);
+    if (q.has("otras")) r.otras = q.get("otras").split(",").slice(0, 2).map((x) => {
+      const p = x.split("-"), tasa = leer.tasa(p[0]), meses = leer.entero(p[1] || "");
+      return p.length === 2 && dentro(tasa, LIMITES.tasa) && dentro(meses, LIMITES.meses) ? { tasa, meses } : null;
+    }).filter(Boolean);
+    if (q.get("ver") === "refi") r.ver = "refi";
+    if (q.has("refi")) {
+      const p = q.get("refi").split("-"), mes = leer.entero(p[0]), tasa = leer.tasa(p[1] || ""), meses = leer.entero(p[2] || ""), costos = leer.dinero(p[3] || "");
+      if (p.length === 5 && dentro(mes, [1, LIMITES.meses[1]]) && dentro(tasa, LIMITES.tasa) && dentro(meses, [0, LIMITES.plazoNuevo[1]]) && dentro(costos, LIMITES.costos)) r.refi = { mes, tasa, meses, costos, cuenta: p[4] === "1" };
+    }
+    for (const k of Object.keys(r)) if (r[k] === undefined) delete r[k];
+    return r;
+  }
+  function aEnlace(s) {
+    const n = (c) => String(c / 100);
+    return "#monto=" + n(s.monto) + "&apr=" + n(s.tasa) + "&meses=" + s.meses + "&fecha=" + new Date(s.inicio * DIA).toISOString().slice(0, 10) +
+      "&abonos=" + s.abonos.map((a) => n(a.monto) + "-" + a.mes + "-" + a.cada).join(",") + "&otras=" + s.otras.map((o) => n(o.tasa) + "-" + o.meses).join(",") + "&pago=" + s.forma + "&refi=" + [s.refi.mes, n(s.refi.tasa), s.refi.meses, n(s.refi.costos), s.refi.cuenta ? 1 : 0].join("-") + "&ver=" + s.ver + "&idioma=" + s.idioma;
+  }
+  return { DIA, LIMITES, PARTES, CADAS, RITMOS, deFecha, sumarMeses, cuota, interes, plan, abonoPara, refinanciar, leer, dentro, deEnlace, aEnlace };
+})();
+if (typeof module !== "undefined") module.exports = Motor;
+</script>
+
+<script id="interfaz">
+(function () {
+  "use strict";
+  const M = window.Motor, L = M.LIMITES, $ = (id) => document.getElementById(id);
+  const crea = (e, texto, clase) => { const x = document.createElement(e); if (texto !== undefined && texto !== null) x.textContent = texto; if (clase) x.className = clase; return x; };
+  const svg = (e, at, texto) => { const x = document.createElementNS("http://www.w3.org/2000/svg", e); for (const k in at) x.setAttribute(k, at[k]); if (texto !== undefined) x.textContent = texto; return x; };
+
+  /* ---------- Textos ---------- */
+  const T = {
+    es: {
+      cinta: "Motor de Interés Diario · 100% Local · Privacidad Total", titulo: "Calculadora de préstamo", lema: "Mira cuánto pagas de intereses y qué pasa si abonas extra o refinancias.", compartir: "Copiar enlace", copiado: "Enlace copiado", imprimir: "Imprimir",
+      prestamo: "Tu préstamo", monto: "¿Cuánto financias?", tasa: "Interés anual (APR)", plazo: "¿En cuánto tiempo?", unidad: "Escribir el plazo en", meses: "Meses", anos: "Años", inicio: "Fecha del préstamo",
+      abonos: "Abonos extra", abonosNota: "Dinero que das además de tu pago normal. Va completo a bajar la deuda.", masAbono: "Agregar abono", sinAbonos: "Quitar todos",
+      formasTitulo: "¿Cada cuánto pagas?", formasNota: "Algunos bancos te dejan partir tu pago mensual. Elige uno y mira qué cambia.", formasOjo: "Antes de hacerlo, pregunta a tu banco si lo permite y si aplica cada pago el día que llega. Algunos lo guardan hasta completar el mes, y así no ahorras lo mismo.",
+      forma: { mes: "Cada mes", quincena: "Dos veces al mes", dos: "Cada 2 semanas", semana: "Cada semana" }, formaPago: { mes: "Tu pago mensual", quincena: "Tu pago, dos veces al mes", dos: "Tu pago cada 2 semanas", semana: "Tu pago cada semana" }, formaQue: { mes: "El pago normal", quincena: "La mitad", dos: "La mitad, 26 veces al año", semana: "La cuarta parte, 52 veces al año" },
+      picos: { dos: "Los picos son los meses en que caen 3 pagos en vez de 2.", semana: "Los picos son los meses en que caen 5 pagos en vez de 4." },
+      formaGana: (n, x) => (n ? "terminas " + (n === 1 ? "1 mes" : n + " meses") + " antes" + (x ? " y ahorras " + x : "") : x ? "ahorras " + x : "casi igual"), quien: (f, e) => (f === "mes" ? "Con tus abonos" : { quincena: "Pagando dos veces al mes", dos: "Pagando cada 2 semanas", semana: "Pagando cada semana" }[f] + (e ? " y con tus abonos" : "")),
+      resultado: "Resultado", saldoTitulo: "Cuánto debes, mes a mes", parteTitulo: "A dónde va lo que pagas cada mes", alInteres: "Intereses", alCapital: "Baja tu deuda (capital)", miraNota: "Mueve la barra o toca el gráfico",
+      comparar: "Compara tasas", compararNota: "El mismo monto con otro interés u otro plazo, pagando cada mes y sin abonos extra.", loPrestado: "Lo que te prestan",
+      metaTitulo: "¿Quieres terminar antes?", metaNota: "Elige en qué mes quieres dejar de deber.", metaUsar: "Agregar este abono", dudas: "Preguntas frecuentes", tablaTitulo: "Todos los pagos", tablaVer: "Ver la tabla completa",
+      legal: "Es un cálculo para orientarte, no una oferta de crédito. Usa interés simple por día (saldo × tasa ÷ 365) y supone que pagas a tiempo y que cada pago se aplica el día que lo haces; no incluye cargos por atraso ni otros costos. Las cifras que valen son las de tu contrato. Lo que escribes se queda en tu aparato: no se envía ni se guarda.",
+      mes: "Mes", ano: "Año", abr: "meses", abrA: "años", nMeses: (n) => n + (n === 1 ? " mes" : " meses"),
+      tiempo: (n) => { const a = Math.floor(n / 12), m = n % 12; return [a && a + (a === 1 ? " año" : " años"), m && m + (m === 1 ? " mes" : " meses")].filter(Boolean).join(" y "); },
+      min: (x) => "Lo mínimo es " + x + ".", max: (x) => "Lo máximo es " + x + ".", raro: "Escribe solo números.",
+      cuanto: "Cantidad", cuando: "¿Cuándo?", desde: (c) => (c === "una" ? "En el mes" : "Desde el mes"), cada: { una: "Una vez", semana: "Cada semana", dos: "Cada 2 semanas", quincena: "Dos veces al mes", mes: "Cada mes", ano: "Cada año" }, alAno: (x) => " Son " + x + " al año.", quitar: "Quitar",
+      cae: (f) => "Cae en " + f + ".", empieza: (f) => "Empieza en " + f + ".", despues: (n) => " Son " + (n === 1 ? "1 mes" : n + " meses") + " después del anterior.", tarde: (n) => "No hace falta: el préstamo ya terminó en el mes " + n + ".", sobra: (x) => " Con " + x + " ya terminas de pagar.",
+      fraseBase: (m, i) => "Por prestarte " + m + " pagas " + i + " de intereses.", fraseCero: "Sin interés: solo devuelves lo que te prestaron.",
+      fraseAhorro: (q, n, x) => q + (n ? " terminas " + (n === 1 ? "1 mes" : n + " meses") + " antes y ahorras " : " ahorras ") + x + " de intereses.", fraseCeroAbono: (q, n) => q + (n ? " terminas " + (n === 1 ? "1 mes" : n + " meses") + " antes. No hay intereses que ahorrar." : " pagas lo mismo: no hay intereses que ahorrar."),
+      sin: (f, e) => (f === "mes" ? "Sin abonos" : e ? "Cada mes, sin abonos" : "Cada mes"), con: (f, e) => (f === "mes" ? "Con abonos" : t.forma[f] + (e ? ", con abonos" : "")), total: "Pagas en total", ultimo: "Último pago", cuantos: "Tiempo pagando",
+      ley: (q, n) => q + ": terminas en el mes " + n, leySolo: "Lo que debes",
+      debes: "debes", mirar: (n, t, f) => "Mes " + n + " de " + t + " (" + f + ")", ya: "Ya no debes nada: terminaste en el mes ",
+      deInteres: "de intereses", deCapital: "baja tu deuda", deExtra: "de abono extra", quedas: "debes después",
+      cuenta: (s, t, d, n, i) => "Debías " + s + ". Al " + t + " anual, son " + d + " de interés por día. En " + n + " días: " + i + ".",
+      cuentaVarios: (s, t, d, v, d2, i, e) => "Empezaste el mes debiendo " + s + ". Al " + t + " anual, son " + d + " de interés por día. " + (e ? "Cada pago y cada abono lo baja: al terminar el mes queda" : v === 1 ? "Con tu pago baja" : "Cada pago lo baja: después de los " + v + " de este mes queda") + " en " + d2 + " por día. Interés del mes: " + i + ".",
+      libres: (n) => (n === 1 ? "1 mes" : n + " meses") + " sin pagar",
+      verPrestamo: "Tu préstamo", verRefi: "Refinanciar", partes: "Partes de la calculadora", prestamoHoy: "Tu préstamo de ahora", refiAqui: "Refinanciar en este mes", refiTitulo: "Si refinancias", refiNota: "Otro préstamo paga lo que debes ese día y empiezas de nuevo con ese monto.",
+      refiMes: (v) => (v ? "¿Después de cuántos pagos?" : "¿Después de cuántos meses?"), refiTasa: "Nuevo APR", refiPlazo: "Nuevo plazo", refiIgual: "Igual", refiIgualLargo: (n) => "Lo que te falta: " + (n === 1 ? "1 mes" : n + " meses"), refiCostos: "Costos, si hay", refiCostosCorto: "Costos", refiCuenta: "Contar mis abonos extra y forma de pago", nPagos: (n) => n + (n === 1 ? " pago" : " pagos"),
+      refiDebe: (k, v, f, x) => (v ? "Después de " + (k === 1 ? "1 mes" : k + " meses") + " y " + (v === 1 ? "1 pago" : v + " pagos") : "Después del pago " + k) + " (" + f + ") todavía debes " + x + ". ", refiMonto: (x, c) => (c ? "Con los costos, tu nuevo préstamo es de " + x + "." : "Ese es tu nuevo préstamo."), refiNada: "Con tus abonos terminas en el primer mes: no queda nada que refinanciar.",
+      nuevoPago: { mes: "Tu nuevo pago mensual", quincena: "Tu nuevo pago, dos veces al mes", dos: "Tu nuevo pago cada 2 semanas", semana: "Tu nuevo pago cada semana" },
+      refiFrase: (p, a, n) => "Tu pago " + (!p.v ? "queda casi igual" : (p.v > 0 ? "baja " : "sube ") + p.x) + (!a.v ? " y en total pagas casi lo mismo." : (p.v * a.v < 0 ? ", pero" : " y") + " en total " + (a.v > 0 ? "ahorras " + a.x : "pagas " + a.x + " más") + ".") + (n ? " Terminas " + (Math.abs(n) === 1 ? "1 mes" : Math.abs(n) + " meses") + (n > 0 ? " después." : " antes.") : " Terminas al mismo tiempo."),
+      refiOjo: "Un pago más bajo no siempre es un ahorro: aquí tardas más en terminar y el total sube.", sigues: "Si sigues igual", refinancias: "Si refinancias", refiFilas: ["Tu pago", "Tiempo que falta", "Intereses que faltan", "Costos", "Te falta por pagar", "Último pago"],
+      refiGrafico: "Cuánto debes si sigues igual o si refinancias", refiArrastra: "Arrastra en el gráfico para cambiar cuándo refinancias.", refiFalta: "Lo que te falta por pagar desde ese día", refiDeuda: "Lo que debes", refiMarca: "Refinancias", miniRefi: (v, x) => (!v ? "en total, casi lo mismo" : v > 0 ? "ahorras " + x + " en total" : "pagas " + x + " más en total"), miniBase: (x) => x + " de intereses",
+      refiAntes: "Antes de firmar", refiConsejo: "Pide a tu banco de ahora el saldo exacto para liquidar («payoff») y pregunta si cobra por pagar antes de tiempo. Al banco nuevo pregúntale qué costos suma al préstamo. Compara lo que te falta por pagar en total, no solo el pago.",
+      tuya: "Tu préstamo", opcion: (n) => "Opción " + n, tasaCorta: "APR", plazoCorto: "Meses", pagoCorto: "Pago mensual", contra: { mas: (x) => "Pagas " + x + " más de intereses que en tu préstamo.", menos: (x) => "Pagas " + x + " menos de intereses que en tu préstamo.", igual: "Pagas lo mismo de intereses que en tu préstamo.", tuyo: "Es el préstamo que pusiste arriba." }, masOpcion: "Agregar otra tasa", tira: (t, n) => t + " a " + n + " meses",
+      metaRot: (n, t) => "Terminar en el mes " + n + " (" + t + ")", metaFrase: (x, a, y) => (y ? "Además de lo que ya elegiste, da " : "Abona ") + x + " extra cada mes." + (a ? (y ? " En total ahorras " : " Ahorras ") + a + " de intereses." : ""), metaYa: (n) => "Con lo que ya elegiste terminas en el mes " + n + ".",
+      columnas: ["Mes", "Fecha", "Pago", "Intereses", "Capital", "Abono extra", "Debes"],
+      preguntas: (d) => [
+        ["¿Por qué al principio pago tantos intereses?", "El interés se calcula cada día sobre lo que debes. Al principio debes más: hoy tu préstamo genera " + d.dia + " por día. Cada pago cubre primero esos intereses y el resto baja la deuda."],
+        ["Si abono extra, ¿baja mi pago mensual?", "Por lo general no. Tu pago sigue en " + d.cuota + ", pero debes menos, se generan menos intereses y terminas antes."],
+        ["¿Importa cuándo hago el abono?", d.temprano ? "Sí, mientras más pronto, mejor. Un abono de " + d.mil + " en el mes " + d.m1 + " te ahorra " + d.temprano + "; el mismo abono en el mes " + d.m2 + " te ahorra " + d.tardio + "." : "Con 0% de interés no cambia nada: solo terminas antes."],
+        ["¿Me conviene partir el pago en dos?", "Depende de cuántas veces pagas. Dos veces al mes son 24 mitades al año, lo mismo que 12 pagos: " + d.quincena + ". Cada 2 semanas son 26 mitades, o sea un pago mensual más al año: " + d.dos + "."],
+        ["¿Qué pasa si pago unos días tarde?", "Cada día extra suma intereses: con lo que debes al inicio, 5 días más son " + d.cinco + ". Tu banco además puede cobrar un cargo por atraso."],
+        ["¿Qué le digo al banco cuando abono?", "Pide que lo apliquen al capital («principal») y no como pago adelantado. Pregunta también si tu contrato tiene cargo por pagar antes de tiempo."],
+        ["Si abono este mes, ¿me salto el siguiente pago?", "No lo des por hecho. El siguiente pago normalmente sigue venciendo en su fecha; confírmalo con tu banco."],
+        ["Ya llevo tiempo pagando, ¿cómo la uso?", "En «¿Cuánto financias?» pon lo que debes hoy y en el plazo los meses que te faltan. Tu pago debe salir parecido al de tu contrato."]
+      ]
+    },
+    en: {
+      cinta: "Daily Interest Engine · 100% Local · Full Privacy", titulo: "Loan calculator", lema: "See how much interest you pay and what extra payments or refinancing do.", compartir: "Copy link", copiado: "Link copied", imprimir: "Print",
+      prestamo: "Your loan", monto: "Amount financed", tasa: "Interest rate (APR)", plazo: "How long?", unidad: "Enter the term in", meses: "Months", anos: "Years", inicio: "Loan date",
+      abonos: "Extra payments", abonosNota: "Money you pay on top of your regular payment. All of it lowers what you owe.", masAbono: "Add extra payment", sinAbonos: "Remove all",
+      formasTitulo: "How often do you pay?", formasNota: "Some lenders let you split your monthly payment. Pick one and see what changes.", formasOjo: "Before you do it, ask your lender if they allow it and if they apply each payment the day it arrives. Some hold it until the month is complete, and then you don't save as much.",
+      forma: { mes: "Monthly", quincena: "Twice a month", dos: "Every 2 weeks", semana: "Weekly" }, formaPago: { mes: "Your monthly payment", quincena: "Your payment, twice a month", dos: "Your payment every 2 weeks", semana: "Your weekly payment" }, formaQue: { mes: "The regular payment", quincena: "Half", dos: "Half, 26 times a year", semana: "One quarter, 52 times a year" },
+      picos: { dos: "The spikes are the months with 3 payments instead of 2.", semana: "The spikes are the months with 5 payments instead of 4." },
+      formaGana: (n, x) => (n ? "finish " + (n === 1 ? "1 month" : n + " months") + " sooner" + (x ? " and save " + x : "") : x ? "save " + x : "about the same"), quien: (f, e) => (f === "mes" ? "With your extra payments" : { quincena: "Paying twice a month", dos: "Paying every 2 weeks", semana: "Paying weekly" }[f] + (e ? " and with your extra payments" : "")),
+      resultado: "Result", saldoTitulo: "What you owe, month by month", parteTitulo: "Where your money goes each month", alInteres: "Interest", alCapital: "Lowers your debt (principal)", miraNota: "Move the slider or tap the chart",
+      comparar: "Compare rates", compararNota: "Same amount with another rate or term, paying monthly and with no extra payments.", loPrestado: "What you borrow",
+      metaTitulo: "Want to finish sooner?", metaNota: "Pick the month you want to be debt-free.", metaUsar: "Add this payment", dudas: "Common questions", tablaTitulo: "Every payment", tablaVer: "See the full table",
+      legal: "This is an estimate to guide you, not an offer of credit. It uses daily simple interest (balance × rate ÷ 365) and assumes you pay on time and each payment is applied the day you make it; late fees and other costs are not included. The figures that count are the ones in your contract. What you type stays on your device: it is not sent or stored.",
+      mes: "Month", ano: "Year", abr: "months", abrA: "years", nMeses: (n) => n + (n === 1 ? " month" : " months"),
+      tiempo: (n) => { const a = Math.floor(n / 12), m = n % 12; return [a && a + (a === 1 ? " year" : " years"), m && m + (m === 1 ? " month" : " months")].filter(Boolean).join(" and "); },
+      min: (x) => "The minimum is " + x + ".", max: (x) => "The maximum is " + x + ".", raro: "Numbers only, please.",
+      cuanto: "Amount", cuando: "When?", desde: (c) => (c === "una" ? "In month" : "From month"), cada: { una: "Once", semana: "Weekly", dos: "Every 2 weeks", quincena: "Twice a month", mes: "Monthly", ano: "Yearly" }, alAno: (x) => " That is " + x + " a year.", quitar: "Remove",
+      cae: (f) => "Falls in " + f + ".", empieza: (f) => "Starts in " + f + ".", despues: (n) => " That is " + (n === 1 ? "1 month" : n + " months") + " after the previous one.", tarde: (n) => "Not needed: the loan is already paid off in month " + n + ".", sobra: (x) => " " + x + " is enough to pay it off.",
+      fraseBase: (m, i) => "To borrow " + m + " you pay " + i + " in interest.", fraseCero: "No interest: you only pay back what you borrowed.",
+      fraseAhorro: (q, n, x) => q + (n ? " you finish " + (n === 1 ? "1 month" : n + " months") + " sooner and save " : " you save ") + x + " in interest.", fraseCeroAbono: (q, n) => q + (n ? " you finish " + (n === 1 ? "1 month" : n + " months") + " sooner. There is no interest to save." : " you pay the same: there is no interest to save."),
+      sin: (f, e) => (f === "mes" ? "No extras" : e ? "Monthly, no extras" : "Monthly"), con: (f, e) => (f === "mes" ? "With extras" : t.forma[f] + (e ? ", with extras" : "")), total: "Total you pay", ultimo: "Last payment", cuantos: "Time paying",
+      ley: (q, n) => q + ": done in month " + n, leySolo: "What you owe",
+      debes: "you owe", mirar: (n, t, f) => "Month " + n + " of " + t + " (" + f + ")", ya: "You owe nothing: you finished in month ",
+      deInteres: "interest", deCapital: "lowers your debt", deExtra: "extra payment", quedas: "owed after",
+      cuenta: (s, t, d, n, i) => "You owed " + s + ". At " + t + " a year, that is " + d + " of interest per day. Over " + n + " days: " + i + ".",
+      cuentaVarios: (s, t, d, v, d2, i, e) => "You started the month owing " + s + ". At " + t + " a year, that is " + d + " of interest per day. " + (e ? "Each payment and each extra lowers it: by the end of the month it is down" : v === 1 ? "Your payment brings it down" : "Each payment lowers it: after the " + v + " this month it is down") + " to " + d2 + " per day. Interest for the month: " + i + ".",
+      libres: (n) => (n === 1 ? "1 month" : n + " months") + " payment-free",
+      verPrestamo: "Your loan", verRefi: "Refinance", partes: "Calculator sections", prestamoHoy: "Your current loan", refiAqui: "Refinance in this month", refiTitulo: "If you refinance", refiNota: "A new loan pays off what you owe that day and you start over with that amount.",
+      refiMes: (v) => (v ? "After how many payments?" : "After how many months?"), refiTasa: "New APR", refiPlazo: "New term", refiIgual: "Same", refiIgualLargo: (n) => "What you have left: " + (n === 1 ? "1 month" : n + " months"), refiCostos: "Added costs, if any", refiCostosCorto: "Costs", refiCuenta: "Include my extra payments and how often I pay", nPagos: (n) => n + (n === 1 ? " payment" : " payments"),
+      refiDebe: (k, v, f, x) => "After " + (v ? (k === 1 ? "1 month" : k + " months") + " and " + (v === 1 ? "1 payment" : v + " payments") : "payment " + k) + " (" + f + ") you still owe " + x + ". ", refiMonto: (x, c) => (c ? "With the costs, your new loan is " + x + "." : "That is your new loan."), refiNada: "With your extra payments you finish in the first month: there is nothing left to refinance.",
+      nuevoPago: { mes: "Your new monthly payment", quincena: "Your new payment, twice a month", dos: "Your new payment every 2 weeks", semana: "Your new weekly payment" },
+      refiFrase: (p, a, n) => "Your payment " + (!p.v ? "stays about the same" : (p.v > 0 ? "drops " : "goes up ") + p.x) + (!a.v ? " and you pay about the same in total." : (p.v * a.v < 0 ? ", but" : " and") + " you " + (a.v > 0 ? "save " + a.x : "pay " + a.x + " more") + " in total.") + (n ? " You finish " + (Math.abs(n) === 1 ? "1 month" : Math.abs(n) + " months") + (n > 0 ? " later." : " sooner.") : " You finish at the same time."),
+      refiOjo: "A lower payment is not always a saving: here you take longer to finish and the total goes up.", sigues: "If you keep it", refinancias: "If you refinance", refiFilas: ["Your payment", "Time left", "Interest left", "Costs", "Left to pay", "Last payment"],
+      refiGrafico: "What you owe if you keep it or refinance", refiArrastra: "Drag on the chart to change when you refinance.", refiFalta: "What you have left to pay from that day", refiDeuda: "What you owe", refiMarca: "You refinance", miniRefi: (v, x) => (!v ? "about the same in total" : v > 0 ? "save " + x + " in total" : "pay " + x + " more in total"), miniBase: (x) => x + " in interest",
+      refiAntes: "Before you sign", refiConsejo: "Ask your current lender for the exact payoff amount and whether they charge for paying off early. Ask the new lender what costs they add to the loan. Compare everything you have left to pay, not just the payment.",
+      tuya: "Your loan", opcion: (n) => "Option " + n, tasaCorta: "APR", plazoCorto: "Months", pagoCorto: "Monthly payment", contra: { mas: (x) => "You pay " + x + " more interest than with your loan.", menos: (x) => "You pay " + x + " less interest than with your loan.", igual: "You pay the same interest as with your loan.", tuyo: "This is the loan you entered above." }, masOpcion: "Add another rate", tira: (t, n) => t + " for " + n + " months",
+      metaRot: (n, t) => "Finish in month " + n + " (" + t + ")", metaFrase: (x, a, y) => (y ? "On top of what you already chose, pay " : "Pay ") + x + " extra every month." + (a ? (y ? " In total you save " : " You save ") + a + " in interest." : ""), metaYa: (n) => "With what you already chose, you finish in month " + n + ".",
+      columnas: ["Month", "Date", "Payment", "Interest", "Principal", "Extra", "You owe"],
+      preguntas: (d) => [
+        ["Why do I pay so much interest at first?", "Interest is charged every day on what you owe. You owe the most at the start: today your loan generates " + d.dia + " per day. Each payment covers that interest first and the rest lowers the debt."],
+        ["If I pay extra, does my monthly payment go down?", "Usually not. Your payment stays at " + d.cuota + ", but you owe less, less interest builds up and you finish sooner."],
+        ["Does it matter when I pay extra?", d.temprano ? "Yes, the sooner the better. An extra " + d.mil + " in month " + d.m1 + " saves you " + d.temprano + "; the same amount in month " + d.m2 + " saves you " + d.tardio + "." : "At 0% interest it makes no difference: you just finish sooner."],
+        ["Should I split my payment in two?", "It depends on how many times you pay. Twice a month is 24 halves a year, the same as 12 payments: you " + d.quincena + ". Every 2 weeks is 26 halves, one extra monthly payment a year: you " + d.dos + "."],
+        ["What if I pay a few days late?", "Every extra day adds interest: with what you owe at the start, 5 more days is " + d.cinco + ". Your lender may also charge a late fee."],
+        ["What do I tell the lender when I pay extra?", "Ask them to apply it to the principal, not as an early payment. Also ask whether your contract has a fee for paying off early."],
+        ["If I pay extra this month, can I skip the next one?", "Don't count on it. The next payment is normally still due on its date; check with your lender."],
+        ["I've been paying for a while. How do I use this?", "Enter what you owe today as the amount and the months you have left as the term. Your payment should come out close to the one in your contract."]
+      ]
+    }
+  };
+
+  /* ---------- Estado ---------- */
+  const hoy = new Date();
+  const S = { monto: 2000000, tasa: 1500, meses: 66, anos: false, inicio: M.deFecha(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate()), forma: "mes", idioma: "es", mira: 8, meta: 48, ver: "prestamo", refi: { mes: 12, tasa: 990, meses: 0, costos: 0, cuenta: false },
+    abonos: [{ monto: 100000, mes: 8, cada: "una" }, { monto: 200000, mes: 21, cada: "una" }], otras: [{ tasa: 990, meses: 66 }, { tasa: 2190, meses: 66 }] };
+  let t = T.es, base, con;
+
+  const centavos = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }), enteros = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  const plata = (c) => centavos.format(c / 100), redondo = (c) => enteros.format(Math.round(c / 100));
+  const corto = (c) => (c % 100 ? plata(c) : redondo(c));
+  const porciento = (b) => String(b / 100) + "%";
+  let fMes, fDia;
+  const mesAno = (d) => fMes.format(new Date(d * M.DIA)), diaMesAno = (d) => fDia.format(new Date(d * M.DIA));
+  const llenar = (r) => { const v = r.max - r.min > 0 ? (r.value - r.min) / (r.max - r.min) : 0; r.style.setProperty("--p", v * 100 + "%"); };
+  const prestamo = (mas) => Object.assign({ monto: S.monto, tasa: S.tasa, meses: S.meses, inicio: S.inicio }, mas); // siempre pagando cada mes
+  const elegido = (forma) => prestamo({ forma: forma || S.forma });
+
+  /* ---------- Movimiento ---------- */
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  // Lleva la pastilla de cada grupo hasta lo elegido
+  function pastillas() {
+    document.querySelectorAll(".desliza").forEach((g) => {
+      if (!g.offsetWidth) return;
+      const x = [...g.children].find((e) => e.getAttribute("aria-pressed") === "true" || (e.firstElementChild && e.firstElementChild.checked)), p = (k, v) => g.style.setProperty(k, v);
+      if (!x) { p("--o", "0"); return; }
+      const l = x.offsetLeft, a = x.offsetTop, antes = g.style.getPropertyValue("--o") === "1", n = [l, g.clientWidth - l - x.offsetWidth, a, g.clientHeight - a - x.offsetHeight].map((v) => v + "px");
+      g.dataset.va = antes && (l < parseFloat(g.style.getPropertyValue("--l")) || a < parseFloat(g.style.getPropertyValue("--t"))) ? "menos" : "mas";
+      if (!antes) g.classList.add("quieto");
+      ["--l", "--r", "--t", "--b"].forEach((k, i) => p(k, n[i])); p("--o", "1");
+      if (!antes) { void getComputedStyle(g, "::before").left; g.classList.remove("quieto"); }
+    });
+  }
+  // Las líneas pasan de una forma a la otra en vez de saltar. Al final siempre queda la exacta
+  const formasDe = {}, turnos = {};
+  function trazo(clave, el, puntos, cierre) {
+    const de = formasDe[clave], fin = camino(puntos) + (cierre || ""), n = de ? Math.max(de.length, puntos.length) : 0, en = (l, i) => l[Math.min(i, l.length - 1)];
+    const turno = turnos[clave] = (turnos[clave] || 0) + 1;
+    formasDe[clave] = puntos;
+    if (!de || quieto.matches || document.hidden) { el.setAttribute("d", fin); return; }
+    const inicio = performance.now(), paso = (ahora) => {
+      if (turnos[clave] !== turno) return;
+      const x = Math.min(1, Math.max(0, (ahora - inicio) / 260)), s = 1 - Math.pow(1 - x, 3);
+      if (x === 1) { formasDe[clave] = puntos; el.setAttribute("d", fin); return; }
+      const l = formasDe[clave] = Array.from({ length: n }, (_, i) => [0, 1].map((c) => en(de, i)[c] + (en(puntos, i)[c] - en(de, i)[c]) * s));
+      el.setAttribute("d", camino(l) + (cierre || "")); requestAnimationFrame(paso);
+    };
+    paso(inicio);
+  }
+  // El globo se desliza tras el dedo y se inclina un poco según la velocidad
+  function moverGlobo(g, x) {
+    const ahora = performance.now(), v = g.hidden || g.x === undefined ? 0 : (x - g.x) / Math.max(8, ahora - g.cuando);
+    if (g.hidden) { g.style.transition = "none"; g.hidden = false; g.style.transform = "translateX(" + x + "px)"; void g.offsetWidth; g.style.transition = ""; }
+    g.x = x; g.cuando = ahora; g.style.transform = "translateX(" + x + "px)";
+    if (quieto.matches) return;
+    g.style.rotate = Math.max(-5, Math.min(5, v * 5)).toFixed(1) + "deg"; clearTimeout(g.calma); g.calma = setTimeout(() => { g.style.rotate = "0deg"; }, 70);
+  }
+
+  /* ---------- Campos ---------- */
+  // Mientras se escribe solo se acepta lo válido; al salir, lo que se pasa queda en el límite y se avisa
+  function atar(o) {
+    const e = o.entrada, aviso = o.aviso;
+    const error = (m) => { if (aviso) aviso.textContent = m; if (m) e.setAttribute("aria-invalid", "true"); else e.removeAttribute("aria-invalid"); };
+    const falla = (v) => (v === null ? t.raro : v < o.limites()[0] ? t.min(o.decir(o.limites()[0])) : v > o.limites()[1] ? t.max(o.decir(o.limites()[1])) : "");
+    e.addEventListener("input", () => {
+      const v = o.leer(e.value), m = e.value.trim() === "" ? "" : falla(v);
+      error(v !== null && v < o.limites()[0] ? "" : m); // a medio escribir aún no es error
+      if (v !== null && !m) { o.poner(v); if (o.barra) { o.barra.value = o.aBarra(v); llenar(o.barra); } pintar(); }
+    });
+    e.addEventListener("change", () => {
+      const v = o.leer(e.value), m = e.value.trim() === "" ? "" : falla(v);
+      if (v !== null && m) { o.poner(Math.min(Math.max(v, o.limites()[0]), o.limites()[1])); pintar(); }
+      mostrar();
+      if (m && aviso) aviso.textContent = m;
+    });
+    e.addEventListener("keydown", (k) => { if (k.key === "Enter") e.blur(); });
+    if (o.barra) o.barra.addEventListener("input", () => { o.poner(o.deBarra(Number(o.barra.value))); mostrar(); pintar(); });
+    function mostrar() { error(""); e.value = o.escribir(o.valor()); if (o.barra) { o.barra.value = o.aBarra(o.valor()); llenar(o.barra); } if (o.despues) o.despues(); }
+    return mostrar;
+  }
+  const conComas = (c) => (c / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0 });
+  const mMonto = atar({ entrada: $("monto"), barra: $("montoR"), aviso: $("montoAviso"), limites: () => L.monto, leer: M.leer.dinero, valor: () => S.monto, poner: (v) => { S.monto = v; }, escribir: conComas, decir: redondo, aBarra: (v) => v / 100, deBarra: (v) => Math.max(v * 100, L.monto[0]) });
+  const mTasa = atar({ entrada: $("tasa"), barra: $("tasaR"), aviso: $("tasaAviso"), limites: () => L.tasa, leer: M.leer.tasa, valor: () => S.tasa, poner: (v) => { S.tasa = v; }, escribir: (v) => String(v / 100), decir: porciento, aBarra: (v) => v / 100, deBarra: (v) => Math.round(v * 100) });
+  const ponerMeses = (v) => { S.otras.forEach((o) => { if (o.meses === S.meses) o.meses = v; }); S.meses = v; plazos(); otras(); }; // las opciones con el mismo plazo lo siguen
+  const mPlazo = atar({ entrada: $("plazo"), barra: $("plazoR"), aviso: $("plazoAviso"), limites: () => L.meses, leer: (x) => (S.anos ? M.leer.anos(x) : M.leer.entero(x)), valor: () => S.meses, poner: ponerMeses, escribir: (v) => String(S.anos ? Math.round(v / 12 * 100) / 100 : v), decir: (v) => t.nMeses(v), aBarra: (v) => v, deBarra: (v) => v });
+
+  function plazos() {
+    const r = $("plazoR"); r.min = S.anos ? 12 : L.meses[0]; r.max = L.meses[1]; r.step = S.anos ? 12 : 1;
+    $("uMeses").setAttribute("aria-pressed", !S.anos); $("uAnos").setAttribute("aria-pressed", S.anos);
+    $("plazoU").textContent = S.anos ? t.abrA : t.abr;
+    $("plazoIgual").textContent = S.anos ? t.nMeses(S.meses) : t.tiempo(S.meses);
+    botones("plazos", [36, 48, 60, 66, 72, 84], S.meses, (n) => [S.anos ? String(n / 12) : String(n), t.nMeses(n)], (n) => { ponerMeses(n); mPlazo(); pintar(); });
+  }
+  // Botones de valores comunes. Se crean una vez y después solo cambian, para que la pastilla se deslice
+  function botones(id, valores, elegido, rotulo, alTocar) {
+    const g = $(id);
+    if (!g.children.length) g.append(...valores.map((v) => { const b = crea("button"); b.type = "button"; b.addEventListener("click", () => alTocar(v)); return b; }));
+    valores.forEach((v, i) => { const [corto, largo] = rotulo(v), b = g.children[i]; b.textContent = corto; b.setAttribute("aria-label", largo); b.setAttribute("aria-pressed", v === elegido); });
+  }
+  [["uMeses", false], ["uAnos", true]].forEach(([id, v]) => $(id).addEventListener("click", () => { S.anos = v; plazos(); mPlazo(); pastillas(); }));
+  $("inicio").addEventListener("change", () => { const d = M.leer.fecha($("inicio").value); if (d === null) mFecha(); else { S.inicio = d; pintar(); } });
+  const mFecha = () => { $("inicio").value = new Date(S.inicio * M.DIA).toISOString().slice(0, 10); };
+
+  /* ---------- Cada cuánto se paga ---------- */
+  function formas() {
+    $("formas").replaceChildren(...Object.keys(M.PARTES).map((f) => {
+      const l = crea("label"), i = crea("input");
+      i.type = "radio"; i.name = "forma"; i.value = f; i.checked = S.forma === f;
+      i.addEventListener("change", () => { S.forma = f; pintar(); });
+      l.append(i, crea("span", t.forma[f]), crea("b"), crea("small"));
+      return l;
+    }));
+  }
+  // Cada opción contra pagar cada mes, con los mismos abonos
+  function verFormas() {
+    const mes = M.plan(prestamo(), S.abonos);
+    Object.keys(M.PARTES).forEach((f, i) => {
+      const l = $("formas").children[i], p = f === "mes" ? mes : M.plan(elegido(f), S.abonos), n = mes.meses - p.meses, x = mes.intereses - p.intereses, gana = f !== "mes" && (n > 0 || x >= 100);
+      l.children[2].textContent = plata(p.pago);
+      l.lastChild.textContent = t.formaQue[f] + (f === "mes" ? "" : ": " + t.formaGana(n, x >= 100 ? redondo(x) : ""));
+      l.lastChild.className = gana ? "gana" : "";
+    });
+  }
+
+  /* ---------- Abonos ---------- */
+  let num = 0;
+  const caja = (id, rotulo, dentroDe, antes, despues) => {
+    const d = crea("div"), l = crea("label", rotulo), c = crea("span", null, "entrada"), i = crea("input");
+    l.htmlFor = i.id = id; i.inputMode = "decimal"; i.autocomplete = "off"; i.maxLength = 12;
+    if (antes) { const s = crea("span", antes); s.setAttribute("aria-hidden", "true"); c.append(s); } c.append(i); if (despues) { const s = crea("span", despues); s.setAttribute("aria-hidden", "true"); c.append(s); }
+    d.append(l, c); dentroDe.append(d);
+    return i;
+  };
+  function abonos() {
+    $("abonos").replaceChildren(...S.abonos.map((a, n) => {
+      const d = crea("div", null, "abono"), f = crea("div", null, "linea"), f2 = crea("div", null, "linea2"), id = "abono" + (++num);
+      d.setAttribute("role", "group"); d.setAttribute("aria-label", t.abonos + " " + (n + 1));
+      const cuanto = caja(id, t.cuanto, f, "$"), dc = crea("div"), lc = crea("label", t.cuando), s = crea("select");
+      s.id = lc.htmlFor = id + "c";
+      M.CADAS.forEach((c) => s.add(new Option(t.cada[c], c, false, a.cada === c)));
+      dc.append(lc, s); f.append(dc);
+      const mes = caja(id + "m", t.desde(a.cada), f2), q = crea("button", "×", "quitar"), aviso = crea("p", null, "aviso"), nota = crea("p", null, "nota");
+      aviso.setAttribute("role", "alert");
+      mes.inputMode = "numeric"; mes.maxLength = 3; a.nota = nota;
+      q.type = "button"; q.setAttribute("aria-label", t.quitar + ": " + t.abonos + " " + (n + 1));
+      q.addEventListener("click", () => { S.abonos.splice(S.abonos.indexOf(a), 1); abonos(); pintar(); ($("abonos").querySelector(".quitar") || $("masAbono")).focus(); });
+      s.addEventListener("change", () => { a.cada = s.value; mes.labels[0].textContent = t.desde(a.cada); pintar(); });
+      f2.firstChild.className = "desde"; f.append(q); f2.append(nota); d.append(f, f2, aviso);
+      atar({ entrada: cuanto, aviso, limites: () => L.abono, leer: M.leer.dinero, valor: () => a.monto, poner: (v) => { a.monto = v; }, escribir: conComas, decir: redondo })();
+      atar({ entrada: mes, aviso, limites: () => [1, S.meses], leer: M.leer.entero, valor: () => a.mes, poner: (v) => { a.mes = v; }, escribir: String, decir: String })();
+      return d;
+    }));
+    $("masAbono").hidden = S.abonos.length >= L.abonos; $("sinAbonos").hidden = !S.abonos.length;
+  }
+  const VECES = { semana: 52, dos: 26, quincena: 24 };
+  function notas() {
+    let anterior = null;
+    S.abonos.forEach((a) => {
+      const f = con.filas[a.mes - 1], otros = S.abonos.filter((x) => x !== a);
+      let x;
+      if (!f || !f.debia || (a.cada === "una" && !f.golpe)) x = t.tarde(con.meses);
+      else {
+        x = (a.cada === "una" ? t.cae : t.empieza)(mesAno(f.fecha));
+        if (VECES[a.cada]) x += t.alAno(corto(a.monto * VECES[a.cada]));
+        if (a.cada === "una" && !f.saldo && f.golpe < a.monto && !otros.some((o) => o.mes === a.mes)) x += t.sobra(plata(f.golpe));
+        else if (a.cada === "una" && anterior !== null && a.mes > anterior) x += t.despues(a.mes - anterior);
+      }
+      a.nota.textContent = x;
+      if (a.cada === "una") anterior = a.mes;
+    });
+  }
+  $("masAbono").addEventListener("click", () => {
+    const u = S.abonos[S.abonos.length - 1];
+    S.abonos.push({ monto: 50000, mes: Math.min(S.meses, Math.max(1, u ? u.mes + 6 : 6), Math.max(1, con.meses - 1)), cada: "una" });
+    abonos(); pintar(); $("abonos").lastElementChild.classList.add("nuevo"); $("abonos").lastElementChild.querySelector("input").select();
+  });
+  $("sinAbonos").addEventListener("click", () => { S.abonos = []; abonos(); pintar(); $("masAbono").focus(); });
+
+  /* ---------- Resultado ---------- */
+  const cambia = () => con.extras > 0 || S.forma !== "mes"; // hay algo que comparar con el préstamo normal
+  const tr = (celdas, titulo) => { const f = crea("tr"); celdas.forEach((c, i) => { const x = crea(titulo || !i ? "th" : "td", c); if (titulo) x.scope = "col"; else if (!i) x.scope = "row"; f.append(x); }); return f; };
+  function resultado() {
+    const hay = cambia(), ex = con.extras > 0, ahorro = base.intereses - con.intereses, menos = base.meses - con.meses, quien = t.quien(S.forma, ex);
+    $("cuotaRotulo").textContent = t.formaPago[S.forma]; $("cuota").textContent = plata(con.pago);
+    $("frase").textContent = hay ? (S.tasa ? t.fraseAhorro(quien, menos, redondo(Math.max(0, ahorro))) : t.fraseCeroAbono(quien, menos)) : S.tasa ? t.fraseBase(corto(S.monto), redondo(base.intereses)) : t.fraseCero;
+    const h = crea("thead"), b = crea("tbody"), fila = (n, f) => b.append(tr(hay ? [n, f(base), f(con)] : [n, f(base)]));
+    if (hay) h.append(tr(["", t.sin(S.forma, ex), t.con(S.forma, ex)], true));
+    fila(t.alInteres, (p) => plata(p.intereses)); fila(t.total, (p) => plata(p.total)); fila(t.cuantos, (p) => t.tiempo(p.meses)); fila(t.ultimo, (p) => mesAno(p.fin));
+    $("resumen").replaceChildren(h, b);
+  }
+
+  /* ---------- Gráficos ---------- */
+  const IZQ = 52, DER = 14;
+  const pasoBonito = (max, n) => { const b = Math.pow(10, Math.floor(Math.log10(max / n))); return [1, 2, 2.5, 5, 10].map((k) => k * b).find((k) => max / k <= n); };
+  // Dos divisiones en el eje: arriba los meses, abajo los años del préstamo
+  function ejeMeses(g, n, x, y) {
+    const mes = x(1) - x(0), paso = [1, 2, 3, 6, 12, 24].find((p) => p * mes >= (n > 99 ? 27 : 21)) || 24;
+    g.append(svg("line", { x1: x(0), x2: x(n), y1: y, y2: y, stroke: "#8795a6" }));
+    for (let k = 0; k <= n; k++) {
+      const ano = k % 12 === 0;
+      g.append(svg("line", { x1: x(k), x2: x(k), y1: y, y2: y + (k % paso === 0 || ano ? 8 : 4), stroke: ano ? "#8795a6" : "#a9b5c2" }));
+      if (ano || k === n) g.append(svg("line", { x1: x(k), x2: x(k), y1: y + 28, y2: y + 48, stroke: "#8795a6" }));
+      if (k && k % paso === 0) g.append(svg("text", { x: x(k), y: y + 21, "text-anchor": "middle", class: "nMes" }, String(k)));
+    }
+    g.append(svg("text", { x: IZQ - 8, y: y + 21, "text-anchor": "end" }, t.mes));
+    const largo = 12 * mes >= 52;
+    if (!largo) g.append(svg("text", { x: IZQ - 8, y: y + 43, "text-anchor": "end" }, t.ano));
+    const salto = 12 * mes < 20 ? 2 : 1; // en un teléfono angosto, un año sí y uno no
+    for (let a = 0; a * 12 < n; a += salto) {
+      const de = a * 12, hasta = Math.min(n, de + 12), texto = largo ? t.ano + " " + (a + 1) : String(a + 1);
+      if ((hasta - de) * mes >= (largo ? 44 : 12)) g.append(svg("text", { x: (x(de) + x(hasta)) / 2, y: y + 43, "text-anchor": "middle", class: "fuerte nAno" }, texto));
+    }
+  }
+  function lienzo(id, alto, max, partes, nombre, largo, techo) {
+    const caja = $(id), ancho = Math.max(280, caja.clientWidth), n = largo || S.meses, abajo = 56, arriba = techo || 12, piso = alto - abajo;
+    const g = svg("svg", { viewBox: "0 0 " + ancho + " " + alto, height: alto, role: "img", "aria-label": nombre });
+    const x = (k) => IZQ + k / n * (ancho - IZQ - DER), y = (v) => piso - v / max * (piso - arriba);
+    const paso = pasoBonito(max, partes);
+    for (let v = 0; v <= max + 1e-6; v += paso) {
+      if (v) g.append(svg("line", { x1: IZQ, x2: ancho - DER, y1: y(v), y2: y(v), stroke: "#e3e9ef" }));
+      g.append(svg("text", { x: IZQ - 8, y: y(v) + 4.5, "text-anchor": "end" }, max >= 1000000 && v ? "$" + (v / 100000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "K" : redondo(v)));
+    }
+    // Relleno que se desvanece hacia el eje
+    const d = svg("linearGradient", { id: id + "Tono", x1: 0, x2: 0, y1: 0, y2: 1 }); d.append(svg("stop", { offset: 0, "stop-color": "#2a78d6", "stop-opacity": .26 }), svg("stop", { offset: 1, "stop-color": "#2a78d6", "stop-opacity": .03 })); g.append(d);
+    return { caja, g, x, y, piso, arriba, ancho, n };
+  }
+  // Recorrido de la deuda; un abono de golpe es un escalón
+  const puntos = (z, filas, mes, debe) => { const r = [[z.x(mes), z.y(debe)]]; filas.forEach((f) => { if (f.golpe) r.push([z.x(mes + f.mes), z.y(f.saldo + f.golpe)]); r.push([z.x(mes + f.mes), z.y(f.saldo)]); }); return r; };
+  const mesEn = (e, z, medio) => { const r = z.g.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * z.ancho; return Math.round((px - IZQ) / (z.ancho - IZQ - DER) * z.n + (medio || 0)); };
+  // Franja verde sobre el eje: los meses que ya no se pagan
+  function libres(z, de, hasta, alto) {
+    z.g.append(svg("line", { x1: z.x(de), x2: z.x(hasta), y1: z.piso, y2: z.piso, stroke: "#0b6b4a", "stroke-width": 5, "stroke-linecap": "round" }));
+    const texto = t.libres(hasta - de), w = texto.length * 7.4, fin = z.ancho - DER;
+    z.g.append(svg("text", { x: fin, y: Math.min(z.piso - 12, z.y(alto(Math.max(0, Math.floor((fin - w - IZQ) / (z.x(1) - z.x(0))) - 1))) - 12), "text-anchor": "end", class: "fuerte halo libre" }, texto));
+    return fin - w - 8;
+  }
+  const camino = (p) => p.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join("");
+  let graficos = {};
+  function dibujar() {
+    const hay = cambia(), z = lienzo("gSaldo", 330, S.monto, 5, t.saldoTitulo), { g, x, y } = z;
+    const suya = puntos(z, con.filas, 0, S.monto), linea = (clave, l, at, cierre) => { const e = svg("path", Object.assign({ fill: "none", "stroke-linejoin": "round" }, at)); g.append(e); trazo(clave, e, l, cierre); };
+    linea("area", suya, { fill: "url(#gSaldoTono)" }, "L" + x(0) + " " + z.piso + "Z");
+    ejeMeses(g, z.n, x, z.piso);
+    if (hay) linea("base", puntos(z, base.filas, 0, S.monto), { stroke: "var(--base)", "stroke-width": 2, id: "lineaBase" });
+    linea("con", suya, { stroke: "var(--capital)", "stroke-width": 2.5, "stroke-linecap": "round", id: "lineaCon" });
+    // Marca los abonos sueltos; los de cada mes ya se ven en la curva
+    let libre = Infinity, altas = base.meses > con.meses ? libres(z, con.meses, base.meses, (m) => (m < 1 ? S.monto : base.filas[Math.min(m, base.meses) - 1].saldo)) : z.ancho;
+    con.filas.filter((f) => f.golpe && S.abonos.some((a) => (a.cada === "una" || a.cada === "ano") && (a.mes === f.mes || (a.cada === "ano" && f.mes > a.mes && (f.mes - a.mes) % 12 === 0)))).reverse().forEach((f) => {
+      const px = x(f.mes), py = y(f.saldo), texto = "+" + corto(f.golpe), w = texto.length * 7.6, izq = px - 9 - w > IZQ + 2;
+      g.append(svg("circle", { cx: px, cy: py, r: 5, fill: "var(--capital)", stroke: "#fff", "stroke-width": 2, class: "marca" }));
+      const de = izq ? px - 9 - w : px + 9, hasta = de + w;
+      if (hasta < libre && py + 22 < z.piso) { libre = de - 6; g.append(svg("text", { x: izq ? px - 9 : px + 9, y: py + (izq ? 17 : 20), "text-anchor": izq ? "end" : "start", class: "fuerte halo" }, texto)); }
+      else if (px + 8 + w < altas) { altas = px; g.append(svg("text", { x: px + 8, y: Math.max(z.arriba + 4, y(base.filas[f.mes - 1].saldo) - 9), class: "fuerte halo" }, texto)); } // sin sitio abajo: arriba de las líneas
+    });
+    const guia = svg("g", { class: "guia" }), v1 = svg("line", { y1: z.arriba, y2: z.piso, stroke: "#1b2735" }), pb = svg("circle", { r: 5, fill: "var(--base)", stroke: "#fff", "stroke-width": 2 }), pc = svg("circle", { r: 5, fill: "var(--capital)", stroke: "#fff", "stroke-width": 2 });
+    guia.append(v1, pb, pc); g.append(guia);
+    const globo = crea("div", null, "globo"); globo.setAttribute("aria-hidden", "true"); globo.hidden = true;
+    z.caja.replaceChildren(g, globo);
+
+    $("picos").textContent = t.picos[S.forma] || ""; $("picos").hidden = !t.picos[S.forma];
+    // Segundo gráfico: el mismo eje, partido en interés y capital
+    const q = lienzo("gPartes", 210, Math.max(base.cuota, ...con.filas.map((f) => f.pago)), 3, t.parteTitulo), cap = [], int = [];
+    con.filas.forEach((f) => { const a = q.x(f.mes - 1), b = q.x(f.mes); int.push([a, q.y(f.interes)], [b, q.y(f.interes)]); cap.push([a, q.y(f.pago)], [b, q.y(f.pago)]); });
+    const fin = q.x(con.meses);
+    q.g.append(svg("path", { d: camino(cap) + "L" + fin + " " + q.piso + "L" + IZQ + " " + q.piso + "Z", fill: "var(--capital)" }));
+    q.g.append(svg("path", { d: camino(int) + "L" + fin + " " + q.piso + "L" + IZQ + " " + q.piso + "Z", fill: "var(--interes)", stroke: "#fff", "stroke-width": 2 }));
+    ejeMeses(q.g, q.n, q.x, q.piso);
+    const v2 = svg("rect", { y: q.arriba - 6, height: q.piso - q.arriba + 6, fill: "none", stroke: "#1b2735", "stroke-width": 1.5, rx: 2, class: "marco" });
+    q.g.append(v2); q.caja.replaceChildren(q.g);
+
+    graficos = { z, q, v1, v2, pb, pc, guia, globo, hay };
+    [[z, 0], [q, .5]].forEach(([c, medio]) => {
+      const ir = (e) => { S.mira = Math.min(S.meses, Math.max(1, mesEn(e, c, medio))); mirar(true); };
+      c.g.addEventListener("pointermove", ir); c.g.addEventListener("pointerdown", ir);
+    });
+    z.g.addEventListener("pointerleave", () => { globo.hidden = true; });
+    const ley = (clase, texto) => { const l = crea("li"); l.append(crea("i", null, clase), crea("span", texto)); return l; };
+    $("leySaldo").replaceChildren(...(hay ? [ley("c-capital", t.ley(t.con(S.forma, con.extras > 0), con.meses)), ley("c-base", t.ley(t.sin(S.forma, con.extras > 0), base.meses))] : [ley("c-capital", t.leySolo)]));
+  }
+
+  // El mes elegido, en los dos gráficos y explicado con su cuenta
+  function mirar(globo) {
+    const k = Math.min(S.mira, S.meses), G = graficos, f = con.filas[k - 1], b = base.filas[k - 1], r = $("mira");
+    r.max = S.meses; r.value = k; llenar(r);
+    $("miraRotulo").textContent = t.mirar(k, S.meses, mesAno(b.fecha));
+    r.setAttribute("aria-valuetext", t.mirar(k, S.meses, mesAno(b.fecha)));
+    const px = G.z.x(k), sc = f ? f.saldo : 0;
+    G.v1.setAttribute("x1", px); G.v1.setAttribute("x2", px);
+    G.pb.setAttribute("cx", px); G.pb.setAttribute("cy", G.z.y(b.saldo)); G.pb.setAttribute("visibility", G.hay ? "visible" : "hidden");
+    G.pc.setAttribute("cx", px); G.pc.setAttribute("cy", G.z.y(sc));
+    G.v2.setAttribute("x", G.q.x(k - 1)); G.v2.setAttribute("width", Math.max(2, G.q.x(k) - G.q.x(k - 1)));
+    G.v2.setAttribute("visibility", f ? "visible" : "hidden");
+    $("barraMes").hidden = !f; $("refiAqui").hidden = !f || !f.saldo;
+    const partes = $("partesMes");
+    if (f) {
+      $("barraMes").children[0].style.width = f.interes / f.pago * 100 + "%"; $("barraMes").children[0].hidden = !f.interes; $("barraMes").children[1].style.flex = "1";
+      const p = (clase, v, texto) => { const d = crea("div"); if (clase) d.append(crea("i", null, clase)); d.append(crea("b", plata(v)), crea("span", texto)); return d; };
+      partes.replaceChildren(p("c-interes", f.interes, t.deInteres), p("c-capital", f.capital, t.deCapital), ...(f.extra ? [p("", f.extra, t.deExtra)] : []), p("", f.saldo, t.quedas));
+      if (S.forma !== "mes" || f.entre) $("cuentaMes").textContent = t.cuentaVarios(plata(f.debia), porciento(S.tasa), plata(f.debia * S.tasa / 3650000), f.veces, plata(f.saldo * S.tasa / 3650000), plata(f.interes), f.entre);
+      else $("cuentaMes").textContent = t.cuenta(plata(f.debia), porciento(S.tasa), plata(f.debia * S.tasa / 3650000), f.dias, plata(f.interes));
+    } else { partes.replaceChildren(); $("cuentaMes").textContent = t.ya + con.meses + "."; }
+    if (globo === true) {
+      const fila = (clase, v, texto) => { const d = crea("div"); d.append(crea("i", null, clase), crea("b", plata(v)), crea("span", texto)); return d; };
+      G.globo.replaceChildren(crea("b", t.mes + " " + k + " · " + mesAno(b.fecha)), fila("c-capital", sc, G.hay ? t.con(S.forma, con.extras > 0) : t.debes), ...(G.hay ? [fila("c-base", b.saldo, t.sin(S.forma, con.extras > 0))] : []));
+      ponerGlobo(G.globo, G.z, px);
+    }
+  }
+  function ponerGlobo(globo, z, px) {
+    const antes = globo.hidden; globo.hidden = false; const w = globo.offsetWidth, tot = z.caja.clientWidth, real = px * tot / z.ancho; globo.hidden = antes;
+    moverGlobo(globo, Math.round(real + 12 + w <= tot ? real + 12 : Math.max(0, real - 12 - w)));
+  }
+  $("mira").addEventListener("input", () => { S.mira = Number($("mira").value); graficos.globo.hidden = true; mirar(); });
+
+  /* ---------- Comparar ---------- */
+  function otras() {
+    const una = (o, n) => {
+      const d = crea("div", null, "opcion" + (o ? "" : " tuya")), h = crea("h3"), p = crea("div", null, "pares");
+      h.append(crea("span", o ? t.opcion(n + 1) : t.tuya)); d.setAttribute("role", "group"); d.setAttribute("aria-label", h.textContent);
+      d.append(h, p);
+      const aviso = crea("p", null, "aviso"); aviso.setAttribute("role", "alert");
+      if (o) {
+        const q = crea("button", "×", "quitar"); q.type = "button"; q.setAttribute("aria-label", t.quitar + ": " + t.opcion(n + 1));
+        q.addEventListener("click", () => { S.otras.splice(S.otras.indexOf(o), 1); otras(); comparar(); (document.querySelector("#opciones .quitar, #masOpcion")).focus(); });
+        if (S.otras.length > 1) h.append(q);
+        const a = caja("otraT" + n, t.tasaCorta, p, null, "%"), m = caja("otraM" + n, t.plazoCorto, p);
+        m.inputMode = "numeric"; m.maxLength = 3; a.maxLength = 7;
+        atar({ entrada: a, aviso, limites: () => L.tasa, leer: M.leer.tasa, valor: () => o.tasa, poner: (v) => { o.tasa = v; }, escribir: (v) => String(v / 100), decir: porciento })();
+        atar({ entrada: m, aviso, limites: () => L.meses, leer: M.leer.entero, valor: () => o.meses, poner: (v) => { o.meses = v; }, escribir: String, decir: t.nMeses })();
+      } else [t.tasaCorta, t.plazoCorto].forEach((x) => { const c = crea("div"); c.append(crea("span", x, "rotulo"), crea("div", null, "fijo")); p.append(c); });
+      d.append(aviso, crea("dl"), crea("p", null, "contra"));
+      return d;
+    };
+    const hijos = [una(null, 0), ...S.otras.map((o, i) => una(o, i + 1))];
+    if (S.otras.length < 2) { const b = crea("button", t.masOpcion, "boton"); b.type = "button"; b.id = "masOpcion"; b.addEventListener("click", () => { S.otras.push({ tasa: Math.min(L.tasa[1], S.tasa + 500), meses: S.meses }); otras(); comparar(); $("otraT2").select(); }); hijos.push(b); }
+    $("opciones").replaceChildren(...hijos);
+  }
+  function comparar() {
+    const todas = [{ tasa: S.tasa, meses: S.meses }].concat(S.otras).map((o) => Object.assign({ p: M.plan(prestamo({ tasa: o.tasa, meses: o.meses })) }, o)), mayor = Math.max(...todas.map((o) => o.p.total));
+    document.querySelectorAll("#opciones .opcion").forEach((d, i) => {
+      const o = todas[i], dl = d.querySelector("dl"), dif = o.p.intereses - base.intereses;
+      if (!i) { const f = d.querySelectorAll(".fijo"); f[0].textContent = porciento(o.tasa); f[1].textContent = o.meses; }
+      dl.replaceChildren(...[[t.pagoCorto, o.p.cuota], [t.alInteres, o.p.intereses], [t.total, o.p.total]].map(([n, v]) => { const x = crea("div"); x.append(crea("dt", n), crea("dd", plata(v))); return x; }));
+      const c = d.querySelector(".contra"); c.textContent = !i ? t.contra.tuyo : Math.abs(dif) < 100 ? t.contra.igual : dif > 0 ? t.contra.mas(redondo(dif)) : t.contra.menos(redondo(-dif));
+    });
+    $("barras").replaceChildren(...todas.map((o) => {
+      const d = crea("div", null, "una"), ti = crea("div", null, "tira"), a = crea("div", null, "c-capital"), b = crea("div", null, "c-interes");
+      a.style.width = "calc((100% - 110px) * " + S.monto / mayor + ")"; b.style.width = "calc((100% - 110px) * " + o.p.intereses / mayor + ")"; b.hidden = !o.p.intereses;
+      ti.append(a, b, crea("b", redondo(o.p.total))); d.append(crea("span", t.tira(porciento(o.tasa), o.meses)), ti);
+      return d;
+    }));
+  }
+
+  /* ---------- Meta, preguntas y tabla ---------- */
+  let metaAbono = 0;
+  function meta() {
+    const r = $("meta"); r.max = Math.max(1, S.meses - 1); const m = Math.min(S.meta, Number(r.max)); r.value = m; llenar(r);
+    $("metaRotulo").textContent = t.metaRot(m, t.tiempo(m)); r.setAttribute("aria-valuetext", $("metaRotulo").textContent);
+    metaAbono = M.abonoPara(elegido(), S.abonos, m);
+    const p = metaAbono && M.plan(elegido(), S.abonos.concat({ monto: metaAbono * 100, mes: 1, cada: "mes" }));
+    $("metaFrase").textContent = !metaAbono ? t.metaYa(con.meses) : t.metaFrase(redondo(metaAbono * 100), S.tasa ? redondo(base.intereses - p.intereses) : "", cambia());
+    $("metaUsar").hidden = !metaAbono || S.abonos.length >= L.abonos;
+  }
+  $("meta").addEventListener("input", () => { S.meta = Number($("meta").value); meta(); });
+  $("metaUsar").addEventListener("click", () => { S.abonos.push({ monto: metaAbono * 100, mes: 1, cada: "mes" }); abonos(); pintar(); $("tAbonos").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+
+  function dudas() {
+    const m1 = Math.min(6, S.meses - 1), m2 = Math.max(m1 + 1, Math.round(S.meses * .75)), mil = Math.min(100000, Math.round(S.monto / 1000) * 100), gana = (m) => base.intereses - M.plan(prestamo(), [{ monto: mil, mes: m, cada: "una" }]).intereses;
+    const parte = (forma) => { const p = M.plan(elegido(forma)), x = base.intereses - p.intereses; return t.formaGana(base.meses - p.meses, x >= 100 ? redondo(x) : ""); };
+    const d = { quincena: parte("quincena"), dos: parte("dos"), dia: plata(S.monto * S.tasa / 3650000), cinco: plata(M.interes(S.monto, S.tasa, 5)), cuota: plata(base.cuota), mil: redondo(mil), m1, m2, temprano: S.tasa ? redondo(gana(m1)) : "", tardio: redondo(gana(m2)) };
+    const abiertas = [...$("dudas").children].map((x) => x.open);
+    $("dudas").replaceChildren(...t.preguntas(d).map(([p, r], i) => { const x = crea("details"); x.append(crea("summary", p), crea("p", r)); x.open = Boolean(abiertas[i]); return x; }));
+  }
+  function tabla() {
+    if (!$("detalle").open) return;
+    const h = crea("thead"), hr = crea("tr"), b = crea("tbody");
+    t.columnas.forEach((c) => { const x = crea("th", c); x.scope = "col"; hr.append(x); }); h.append(hr);
+    con.pagos.forEach((f, i) => { const r = crea("tr", null, (f.extra ? "conAbono " : "") + (f.mes % 12 || (con.pagos[i + 1] || {}).mes === f.mes ? "" : "finAno")); [f.mes, diaMesAno(f.fecha), plata(f.pago), plata(f.interes), plata(f.capital), f.extra ? plata(f.extra) : "", plata(f.saldo)].forEach((c) => r.append(crea("td", c))); b.append(r); });
+    $("tabla").replaceChildren(h, b);
+  }
+  $("detalle").addEventListener("toggle", tabla);
+
+  /* ---------- Refinanciar ---------- */
+  const habitos = () => S.abonos.length > 0 || S.forma !== "mes", R = S.refi;
+  let nuevo = null, planRefi = null;
+  const calcularRefi = () => (nuevo = M.refinanciar(R.cuenta && habitos() ? elegido() : prestamo(), R.cuenta ? S.abonos : [], R));
+  const topeRefi = () => (nuevo ? nuevo.max : 1), mesRefi = () => Math.min(R.mes, topeRefi());
+  const mRMes = atar({ entrada: $("refiMes"), barra: $("refiMesR"), aviso: $("refiMesAviso"), limites: () => [1, topeRefi()], leer: M.leer.entero, valor: mesRefi, poner: (v) => { R.mes = v; }, escribir: String, decir: String, aBarra: (v) => v, deBarra: (v) => v });
+  const mRTasa = atar({ entrada: $("refiTasa"), barra: $("refiTasaR"), aviso: $("refiTasaAviso"), limites: () => L.tasa, leer: M.leer.tasa, valor: () => R.tasa, poner: (v) => { R.tasa = v; }, escribir: (v) => String(v / 100), decir: porciento, aBarra: (v) => v / 100, deBarra: (v) => Math.round(v * 100) });
+  const mRPlazo = atar({ entrada: $("refiPlazo"), barra: $("refiPlazoR"), aviso: $("refiPlazoAviso"), limites: () => L.plazoNuevo, leer: M.leer.entero, valor: () => R.meses || S.meses - mesRefi(), poner: (v) => { R.meses = v; }, escribir: String, decir: (v) => t.nMeses(v), aBarra: (v) => v, deBarra: (v) => v });
+  const mRCostos = atar({ entrada: $("refiCostos"), aviso: $("refiCostosAviso"), limites: () => L.costos, leer: M.leer.dinero, valor: () => R.costos, poner: (v) => { R.costos = v; }, escribir: conComas, decir: redondo });
+  $("refiCuenta").addEventListener("change", () => { R.cuenta = $("refiCuenta").checked; pintar(); });
+
+  function refi() {
+    const x = calcularRefi(), forma = R.cuenta ? S.forma : "mes", en = document.activeElement;
+    $("refiMesR").max = topeRefi(); $("refiMes").disabled = $("refiMesR").disabled = !x;
+    if (en !== $("refiMes")) mRMes(); if (en !== $("refiPlazo")) mRPlazo(); // cambian solos cuando cambia el préstamo
+    $("refiMesRotulo").textContent = t.refiMes(forma === "mes"); $("refiMesR").setAttribute("aria-label", $("refiMesRotulo").textContent);
+    const cortes = [6, 12, 18, 24, 36];
+    botones("refiMeses", cortes, x ? x.mes : 0, (n) => [String(n), forma === "mes" ? t.nPagos(n) : t.nMeses(n)], (n) => { R.mes = n; mRMes(); pintar(); });
+    [...$("refiMeses").children].forEach((b, i) => { b.hidden = cortes[i] > topeRefi(); }); $("refiMeses").hidden = topeRefi() < cortes[0];
+    botones("refiPlazos", [0, 36, 48, 60, 72], R.meses, (n) => (n ? [String(n), t.nMeses(n)] : [t.refiIgual, t.refiIgualLargo(S.meses - mesRefi())]), (n) => { R.meses = n; mRPlazo(); pintar(); });
+    $("refiHabitos").hidden = !habitos(); $("refiCuenta").checked = R.cuenta;
+    ["cajaRefi", "cajaRefiGrafico"].forEach((id) => { $(id).hidden = !x; });
+    if (!x) { $("refiDebe").textContent = t.refiNada; return; }
+
+    const { sigue, cambio } = x, dif = (a, b) => { const d = a - b; return { v: Math.abs(d) < 100 ? 0 : Math.sign(d), x: redondo(Math.abs(d)) }; }, pago = dif(sigue.pago, cambio.pago), total = dif(sigue.falta, cambio.falta), mas = cambio.meses - sigue.meses;
+    $("refiDebe").textContent = t.refiDebe(x.mes, forma === "mes" ? 0 : x.veces, mesAno(x.fecha), plata(x.debe)) + t.refiMonto(plata(x.monto), R.costos);
+    $("refiRotulo").textContent = t.nuevoPago[forma]; $("refiCifra").textContent = plata(cambio.pago);
+    $("refiFrase").textContent = t.refiFrase(pago, total, mas);
+    $("refiOjo").textContent = t.refiOjo; $("refiOjo").hidden = !(pago.v > 0 && total.v < 0 && mas > 0);
+    const h = crea("thead"), b = crea("tbody"), n = t.refiFilas, fila = (nombre, f) => b.append(tr([nombre, f(sigue), f(cambio)]));
+    h.append(tr(["", t.sigues, t.refinancias], true));
+    fila(n[0], (p) => plata(p.pago)); fila(n[1], (p) => t.tiempo(p.meses)); fila(n[2], (p) => plata(p.intereses)); if (R.costos) fila(n[3], (p) => plata(p === cambio ? R.costos : 0)); fila(n[4], (p) => plata(p.falta)); fila(n[5], (p) => mesAno(p.fin));
+    $("refiTabla").replaceChildren(h, b);
+    dibujarRefi(x);
+    const mayor = Math.max(sigue.falta, cambio.falta); $("leyCostos").hidden = !R.costos;
+    $("refiBarras").replaceChildren(...[[t.sigues, sigue, 0], [t.refinancias, cambio, R.costos]].map(([nombre, p, costos]) => {
+      const d = crea("div", null, "una"), ti = crea("div", null, "tira");
+      [["c-capital", x.debe], ["c-interes", p.intereses], ["c-base", costos]].forEach(([clase, v]) => { if (!v) return; const e = crea("div", null, clase); e.style.width = "calc((100% - 110px) * " + v / mayor + ")"; ti.append(e); });
+      ti.append(crea("b", redondo(p.falta))); d.append(crea("span", nombre), ti); return d;
+    }));
+  }
+  const globoRefi = crea("div", null, "globo"); globoRefi.setAttribute("aria-hidden", "true"); globoRefi.hidden = true;
+  function dibujarRefi(x) {
+    const k = x.mes, largo = Math.max(S.meses, k + x.cambio.meses), z = lienzo("gRefi", 330, Math.max(S.monto, x.monto), 5, t.refiGrafico, largo, 36), { g } = z;
+    const linea = (clave, l, at, cierre) => { const e = svg("path", Object.assign({ fill: "none", "stroke-linejoin": "round" }, at)); g.append(e); trazo(clave, e, l, cierre); };
+    const viejo = puntos(z, x.actual.filas, 0, S.monto), desde = [[z.x(k), z.y(x.debe)], ...puntos(z, x.nuevo.filas, k, x.monto)];
+    linea("rArea", desde, { fill: "url(#gRefiTono)" }, "L" + z.x(k) + " " + z.piso + "Z");
+    ejeMeses(g, z.n, z.x, z.piso);
+    linea("rViejo", viejo, { stroke: "var(--base)", "stroke-width": 2, id: "lineaSigue" });
+    linea("rNuevo", desde, { stroke: "var(--capital)", "stroke-width": 2.5, "stroke-linecap": "round", id: "lineaRefi" });
+    g.append(svg("line", { x1: z.x(k), x2: z.x(k), y1: 20, y2: z.piso, stroke: "#1b2735", "stroke-dasharray": "4 4" }), svg("circle", { cx: z.x(k), cy: z.y(x.monto), r: 7, fill: "#fff", stroke: "var(--capital)", "stroke-width": 4, id: "puntoRefi" }));
+    // El rótulo va sobre la marca, por encima de las líneas y sin salirse
+    const texto = t.refiMarca + ": " + redondo(x.monto), medio = texto.length * 3.9 + 4;
+    g.append(svg("text", { x: Math.max(medio, Math.min(z.ancho - medio, z.x(k))), y: 14, "text-anchor": "middle", class: "fuerte", id: "rotuloRefi" }, texto));
+    if (x.cambio.meses < x.sigue.meses) g.append(svg("line", { x1: z.x(k + x.cambio.meses), x2: z.x(k + x.sigue.meses), y1: z.piso, y2: z.piso, stroke: "#0b6b4a", "stroke-width": 5, "stroke-linecap": "round" }));
+    z.caja.replaceChildren(g, globoRefi); planRefi = { x, z };
+    const ley = (clase, texto) => { const l = crea("li"); l.append(crea("i", null, clase), crea("span", texto)); return l; };
+    $("leyRefi").replaceChildren(ley("c-base", t.ley(t.sigues, x.actual.meses)), ley("c-capital", t.ley(t.refinancias, k + x.cambio.meses)));
+  }
+  (() => {
+    const c = $("gRefi"); let toma = false;
+    const poner = (e) => { const m = Math.min(topeRefi(), Math.max(1, mesEn(e, planRefi.z))); globoRefi.hidden = true; if (m !== mesRefi()) { R.mes = m; pintar(); } };
+    c.addEventListener("pointerdown", (e) => { toma = true; c.setPointerCapture(e.pointerId); poner(e); });
+    ["pointerup", "pointercancel"].forEach((n) => c.addEventListener(n, () => { toma = false; }));
+    c.addEventListener("pointerleave", () => { globoRefi.hidden = true; });
+    c.addEventListener("pointermove", (e) => {
+      if (toma) { poner(e); return; }
+      const { x, z } = planRefi, m = Math.min(z.n, Math.max(1, mesEn(e, z))), v = x.actual.filas[m - 1], d = m >= x.mes ? x.nuevo.filas[m - x.mes - 1] : null;
+      const fila = (clase, n, texto) => { const o = crea("div"); o.append(crea("i", null, clase), crea("b", plata(n)), crea("span", texto)); return o; };
+      globoRefi.replaceChildren(crea("b", t.mes + " " + m + " · " + mesAno(M.sumarMeses(S.inicio, m))), fila("c-base", v ? v.saldo : 0, t.sigues), ...(m < x.mes ? [] : [fila("c-capital", m === x.mes ? x.monto : d ? d.saldo : 0, t.refinancias)]));
+      ponerGlobo(globoRefi, z, z.x(m));
+    });
+  })();
+  function irA(ver) { S.ver = ver; vista(); pintar(); }
+  ["prestamo", "refi"].forEach((v) => $(v === "refi" ? "verRefi" : "verPrestamo").addEventListener("click", () => irA(v)));
+  $("refiAqui").addEventListener("click", () => { R.mes = Math.min(S.mira, S.meses); R.cuenta = cambia(); irA("refi"); $("verRefi").focus({ preventScroll: true }); $("tRefi").scrollIntoView({ block: "start", behavior: quieto.matches ? "auto" : "smooth" }); });
+
+  /* ---------- Todo junto ---------- */
+  function pintar() {
+    base = M.plan(prestamo()); con = M.plan(elegido(), S.abonos);
+    if (S.ver === "refi") refi(); else { verFormas(); notas(); resultado(); dibujar(); mirar(); comparar(); meta(); dudas(); tabla(); }
+    mini(); pastillas();
+  }
+  function vista() {
+    document.querySelector("main").dataset.ver = S.ver; $("verPrestamo").setAttribute("aria-pressed", S.ver !== "refi"); $("verRefi").setAttribute("aria-pressed", S.ver === "refi");
+    $("tPrestamo").textContent = S.ver === "refi" ? t.prestamoHoy : t.prestamo; $("riel").setAttribute("aria-label", t.partes);
+  }
+  // Resumen de abajo: sale cuando el resultado no está a la vista
+  const seVe = {};
+  function mini() {
+    const enRefi = S.ver === "refi", x = base.intereses - con.intereses, d = enRefi && nuevo ? nuevo.sigue.falta - nuevo.cambio.falta : 0;
+    $("mini").classList.toggle("sale", !seVe[enRefi ? "cajaRefi" : "cajaResultado"] && !(enRefi && !nuevo));
+    $("mini").replaceChildren(crea("b", plata(enRefi && nuevo ? nuevo.cambio.pago : con.pago)), crea("span", enRefi ? t.miniRefi(Math.abs(d) < 100 ? 0 : d, redondo(Math.abs(d))) : cambia() ? t.formaGana(base.meses - con.meses, x >= 100 ? redondo(x) : "") : t.miniBase(redondo(base.intereses))));
+  }
+  const ojo = new IntersectionObserver((l) => { l.forEach((e) => { seVe[e.target.id] = e.isIntersecting; }); if (base) mini(); }, { rootMargin: "-70px 0px -40px", threshold: .3 });
+  ["cajaResultado", "cajaRefi"].forEach((id) => ojo.observe($(id)));
+  function todo() {
+    t = T[S.idioma]; document.documentElement.lang = S.idioma; document.title = t.titulo + " | 4Ruy.com"; $("linkLabs").href = S.idioma === "en" ? "/labs/" : "/es/4ruy-labs/";
+    const loc = S.idioma === "es" ? "es-US" : "en-US";
+    fMes = new Intl.DateTimeFormat(loc, { timeZone: "UTC", month: "short", year: "numeric" }); fDia = new Intl.DateTimeFormat(loc, { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
+    document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t[e.dataset.t]; });
+    [["montoR", "monto"], ["tasaR", "tasa"], ["plazoR", "plazo"], ["refiTasaR", "refiTasa"], ["refiPlazoR", "refiPlazo"], ["refiMeses", "refiTitulo"], ["refiPlazos", "refiPlazo"]].forEach(([r, k]) => $(r).setAttribute("aria-label", t[k])); $("refiMesR").setAttribute("aria-label", t.refiMes(true));
+    $("plazos").setAttribute("aria-label", t.plazo);
+    ["es", "en"].forEach((i) => $(i).setAttribute("aria-pressed", S.idioma === i));
+    vista(); calcularRefi(); plazos(); mMonto(); mTasa(); mPlazo(); mFecha(); formas(); abonos(); otras(); mRMes(); mRTasa(); mRPlazo(); mRCostos(); pintar();
+  }
+  ["es", "en"].forEach((i) => $(i).addEventListener("click", () => { S.idioma = i; todo(); }));
+  $("imprimir").addEventListener("click", () => window.print());
+  $("compartir").addEventListener("click", async () => {
+    const enlace = location.href.split("#")[0] + M.aEnlace(S), b = $("compartir");
+    history.replaceState(null, "", enlace); // si no se puede copiar, queda en la barra de direcciones
+    try { await navigator.clipboard.writeText(enlace); b.textContent = t.copiado; setTimeout(() => { b.textContent = t.compartir; }, 2500); } catch (_) { window.prompt(t.compartir, enlace); }
+  });
+  const delEnlace = () => { if (location.hash.length > 1) { const d = M.deEnlace(location.hash); Object.assign(R, d.refi); delete d.refi; Object.assign(S, d); } };
+  window.addEventListener("hashchange", () => { delEnlace(); todo(); });
+  let ancho = 0;
+  new ResizeObserver(() => { const a = document.querySelector("main").clientWidth; if (a === ancho) return; const era = ancho; ancho = a; if (era) pintar(); }).observe(document.querySelector("main"));
+  delEnlace(); todo();
+})();
+</script>
+</body>
+</html>
